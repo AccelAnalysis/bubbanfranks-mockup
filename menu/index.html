@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu — Bubba-N-Frank's Smokehouse BBQ</title>
+  <meta name="description" content="Browse Bubba-N-Frank's full smokehouse menu: Entrees, Ribs, Smoker's Choice, Sandwiches, Smoked Burgers, Specialties, Sides, and Family Packs.">
+  <link rel="icon" href="../assets/img/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../">
+        <img src="../assets/img/bnf-logo.png" alt="Bubba-N-Frank's Smokehouse BBQ">
+        <span>
+          <span class="brand-name">Bubba-N-Frank's</span>
+          <span class="brand-sub">Smokehouse BBQ · Virginia</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../menu/" aria-current="page">Menu</a>
+        <a href="../catering/">Catering</a>
+        <a href="../rewards/">Rewards</a>
+        <a href="../locations/">Locations</a>
+        <a href="../gift-cards/">Gift Cards &amp; Sauces</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="../order/">Order Now</a>
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" data-menu-toggle>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" aria-label="Mobile navigation" data-mobile-drawer>
+    <a href="../menu/">Menu</a>
+    <a href="../order/">Order Pickup</a>
+    <a href="../catering/">Catering</a>
+    <a href="../rewards/">Rewards</a>
+    <a href="../locations/">Locations &amp; Hours</a>
+    <a href="../gift-cards/">Gift Cards &amp; Sauces</a>
+    <a href="../story/">Our Story</a>
+    <a class="btn btn-primary drawer-cta" href="../order/">Order Pickup Now</a>
+  </nav>
+
+  <main class="page-main">
+    <section class="page-hero">
+      <div class="container">
+        <h1>Our smokehouse menu</h1>
+        <p class="lead">Browse every plate, sandwich, burger, specialty, and Southern side. Select your store below so every order button opens straight into that kitchen's Toast pickup cart.</p>
+      </div>
+    </section>
+
+    <section class="store-bar" aria-label="Select your smokehouse">
+      <div class="container store-bar-inner">
+        <div class="store-switcher" role="group" aria-label="Choose location">
+          <button type="button" class="store-tab active" data-store-tab="carrollton">Carrollton</button>
+          <button type="button" class="store-tab" data-store-tab="hampton">Hampton</button>
+          <button type="button" class="store-tab" data-store-tab="portsmouth">Portsmouth</button>
+        </div>
+        <div class="store-meta">
+          <span data-store-status><span class="status-dot"></span>Open Tue–Sun 11:00 AM – 8:30 PM · Closed Mondays</span>
+          <a href="tel:+17572382148" class="store-meta-muted" data-store-phone>(757) 238-2148</a>
+          <a href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" class="text-link" data-toast-link>Order Pickup on Toast &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="tab-bar" role="tablist" aria-label="Menu categories">
+          <button type="button" class="tab-btn active" data-cat-tab="all">All</button>
+          <button type="button" class="tab-btn" data-cat-tab="entrees">Entrees &amp; Ribs</button>
+          <button type="button" class="tab-btn" data-cat-tab="sandwiches">Sandwiches &amp; Kids</button>
+          <button type="button" class="tab-btn" data-cat-tab="burgers">Burgers &amp; Wings</button>
+          <button type="button" class="tab-btn" data-cat-tab="specialties">Specialties &amp; Salads</button>
+          <button type="button" class="tab-btn" data-cat-tab="sides">Sides &amp; Desserts</button>
+          <button type="button" class="tab-btn" data-cat-tab="family">Family &amp; Bulk</button>
+        </div>
+
+        <div class="filter-bar" aria-label="Dietary preferences">
+          <span>Filter by preference:</span>
+          <button type="button" class="filter-btn active" data-diet-filter="all">All Items</button>
+          <button type="button" class="filter-btn" data-diet-filter="pork-free">Pork-Free Options</button>
+          <button type="button" class="filter-btn" data-diet-filter="gf">Gluten-Friendly Options</button>
+          <button type="button" class="filter-btn" data-diet-filter="df">Dairy-Free Options</button>
+        </div>
+
+        <div class="menu-category" data-menu-cat="entrees">
+          <div class="menu-cat-head">
+            <h2>Smokehouse Entrees & Ribs</h2>
+            <span class="sub-note" style="margin:0;">Plates include 2 Southern sides and 4 hushpuppies.</span>
+          </div>
+          <div class="dish-list">
+            <div class="dish-row" data-dish-row data-diet="pork-free gf">
+              <div>
+                <div class="dish-name">Smoker's Choice — 2 Meats</div>
+                <div class="dish-desc">Choose from Brisket, Ribs, BBQ Chicken, Sausage, N.C. BBQ, or St. Louis BBQ. Includes 2 sides & 4 hushpuppies.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$27.99</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free gf">
+              <div>
+                <div class="dish-name">Smoker's Choice — 3 Meats</div>
+                <div class="dish-desc">Any 3 smoked meats from the pit, served with 2 sides & 4 hushpuppies.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$32.99</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free gf">
+              <div>
+                <div class="dish-name">Smoker's Choice — 4 Meats</div>
+                <div class="dish-desc">Our largest sampler: 4 smoked meats, 2 sides & 4 hushpuppies.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$38.99</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="gf df">
+              <div>
+                <div class="dish-name">Full Rack of Ribs</div>
+                <div class="dish-desc">Whole rack of slow-smoked St. Louis ribs with 2 sides & 4 hushpuppies.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$32.99</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="gf df">
+              <div>
+                <div class="dish-name">Half Rack of Ribs</div>
+                <div class="dish-desc">Half rack of glazed St. Louis ribs with 2 sides & 4 hushpuppies.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$19.99</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free gf df">
+              <div>
+                <div class="dish-name">Brisket Dinner</div>
+                <div class="dish-desc">Oak-smoked beef brisket sliced thick with 2 sides & 4 hushpuppies.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$24.99</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free gf df">
+              <div>
+                <div class="dish-name">1/2 BBQ Chicken</div>
+                <div class="dish-desc">Slow-smoked half chicken brushed with house sauce, 2 sides & 4 hushpuppies.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$17.99</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="df">
+              <div>
+                <div class="dish-name">Carolina Platter</div>
+                <div class="dish-desc">Traditional Carolina barbecue plate with 2 sides & 4 hushpuppies.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$17.99</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="gf df">
+              <div>
+                <div class="dish-name">N.C. Dinner</div>
+                <div class="dish-desc">Tangy chopped North Carolina pork barbecue with 2 sides & 4 hushpuppies.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$16.99</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="gf df">
+              <div>
+                <div class="dish-name">St. Louis Dinner</div>
+                <div class="dish-desc">Sweet-sauced pulled pork barbecue with 2 sides & 4 hushpuppies.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$16.99</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="gf df">
+              <div>
+                <div class="dish-name">Smoked Sausage Dinner</div>
+                <div class="dish-desc">Smoked sausage links with 2 sides & 4 hushpuppies.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$16.99</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free gf df">
+              <div>
+                <div class="dish-name">Grilled Salmon</div>
+                <div class="dish-desc">Seasoned grilled salmon fillet with 2 sides & 4 hushpuppies.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$19.99</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free df">
+              <div>
+                <div class="dish-name">Fried Catfish</div>
+                <div class="dish-desc">Golden Southern fried catfish dinner with 2 sides & 4 hushpuppies.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$19.99</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free df">
+              <div>
+                <div class="dish-name">Chicken Tenders Dinner</div>
+                <div class="dish-desc">Crisp hand-breaded chicken tenders with 2 sides & 4 hushpuppies.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$16.49</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="menu-category" data-menu-cat="sandwiches">
+          <div class="menu-cat-head">
+            <h2>Sandwiches, Combos & Kids Meals</h2>
+            <span class="sub-note" style="margin:0;">Make any sandwich a combo (1 side + a drink) for +$6.20.</span>
+          </div>
+          <div class="dish-list">
+            <div class="dish-row" data-dish-row data-diet="pork-free">
+              <div>
+                <div class="dish-name">Brisket Philly</div>
+                <div class="dish-desc">Chopped smoked brisket layered on a toasted roll.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$14.59</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free df">
+              <div>
+                <div class="dish-name">Brisket Sandwich</div>
+                <div class="dish-desc">Tender oak-smoked beef brisket on a warm bun.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$11.99</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="df">
+              <div>
+                <div class="dish-name">N.C. Chopped Pork BBQ</div>
+                <div class="dish-desc">Classic chopped North Carolina pork with tangy vinegar sauce.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$7.89</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="df">
+              <div>
+                <div class="dish-name">St. Louis Pulled Pork BBQ</div>
+                <div class="dish-desc">Hand-pulled pork tossed in our sweet St. Louis sauce.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$7.89</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free df">
+              <div>
+                <div class="dish-name">BBQ Chicken Sandwich</div>
+                <div class="dish-desc">Pulled smoked chicken on a toasted bun.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$7.89</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free df">
+              <div>
+                <div class="dish-name">Fried Chicken Sandwich</div>
+                <div class="dish-desc">Crisp Southern fried chicken breast on a bun.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$7.89</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free df">
+              <div>
+                <div class="dish-name">Grilled Chicken Sandwich</div>
+                <div class="dish-desc">Char-grilled seasoned chicken breast on a bun.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$8.89</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free df">
+              <div>
+                <div class="dish-name">Fried Catfish Sandwich</div>
+                <div class="dish-desc">Golden fried catfish fillet on a warm roll.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$8.99</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free df">
+              <div>
+                <div class="dish-name">Chicken Salad Sandwich or Wrap</div>
+                <div class="dish-desc">House-made chicken salad served on bread or wrapped.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$8.49</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free df">
+              <div>
+                <div class="dish-name">All Beef Hot Dog</div>
+                <div class="dish-desc">Classic grilled all-beef hot dog.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$3.89</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free">
+              <div>
+                <div class="dish-name">Kids Meals (12 & Under)</div>
+                <div class="dish-desc">Includes 1 side and a kids drink: Mac-N-Cheese, Hamburger, Cheeseburger, Chicken Tenders, or Jr. BBQ Sandwich ($7.49); Grilled Cheese ($6.99).</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$6.99 – $7.49</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="menu-category" data-menu-cat="burgers">
+          <div class="menu-cat-head">
+            <h2>Smoked Burgers & Wings</h2>
+            <span class="sub-note" style="margin:0;">Burgers smoked for depth of flavor; wings tossed in BBQ, Caribbean, Stingin' Honey Garlic, Hot, or Jerk Sauce.</span>
+          </div>
+          <div class="dish-list">
+            <div class="dish-row" data-dish-row data-diet="">
+              <div>
+                <div class="dish-name">Triple B Burger</div>
+                <div class="dish-desc">Our signature stack: smoked burger topped with brisket, pulled BBQ pork, melted cheese, lettuce, and tomato.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">See Toast</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="">
+              <div>
+                <div class="dish-name">Bubba Burger</div>
+                <div class="dish-desc">Smoked burger crowned with crispy onion ring, cheese, bacon, lettuce, and tomato.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">See Toast</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free">
+              <div>
+                <div class="dish-name">Frank's Burger</div>
+                <div class="dish-desc">Smoked burger layered with coleslaw, melted cheddar, and house BBQ glaze.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">See Toast</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free">
+              <div>
+                <div class="dish-name">Bacon Burger / Mushroom Burger</div>
+                <div class="dish-desc">Smoked beef patty built to order with crisp bacon or sautéed mushrooms.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">See Toast</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free">
+              <div>
+                <div class="dish-name">Cheeseburger / Hamburger</div>
+                <div class="dish-desc">Hand-formed smoked beef patty on a toasted bun.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">See Toast</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free gf df">
+              <div>
+                <div class="dish-name">Smokehouse Wings (8, 16, or 24 Piece)</div>
+                <div class="dish-desc">Tossed in BBQ, Caribbean, Stingin' Honey Garlic, Hot, or Jerk Sauce.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">See Toast</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="menu-category" data-menu-cat="specialties">
+          <div class="menu-cat-head">
+            <h2>Specialties, Soups & Salads</h2>
+            <span class="sub-note" style="margin:0;">House-favorite smokehouse specialties, hearty bowls, and fresh salads.</span>
+          </div>
+          <div class="dish-list">
+            <div class="dish-row" data-dish-row data-diet="pork-free">
+              <div>
+                <div class="dish-name">Brisket Quesadilla</div>
+                <div class="dish-desc">Crisp grilled tortilla stuffed with oak-smoked brisket and melted cheese.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$15.49</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free">
+              <div>
+                <div class="dish-name">Brisket Pita</div>
+                <div class="dish-desc">Warm pita loaded with smoked brisket and fresh toppings.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$12.99</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="gf">
+              <div>
+                <div class="dish-name">Loaded BBQ Nachos</div>
+                <div class="dish-desc">Tortilla chips piled high with smoked meat, queso, jalapeños, and toppings.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$13.99</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free">
+              <div>
+                <div class="dish-name">Crunchy Chicken Wraps</div>
+                <div class="dish-desc">Crisp chicken wrapped with fresh greens and dressing.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$13.49</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="">
+              <div>
+                <div class="dish-name">BBQ Burrito</div>
+                <div class="dish-desc">Smoked barbecue rolled into a hearty warm tortilla.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$13.49</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="">
+              <div>
+                <div class="dish-name">BBQ Taquitos</div>
+                <div class="dish-desc">Crisp rolled taquitos filled with smoked meat and served with dipping sauce.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$13.49</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="df">
+              <div>
+                <div class="dish-name">Bowl of Brunswick Stew</div>
+                <div class="dish-desc">Slow-simmered Virginia-style stew packed with smoked meat and vegetables.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$8.99</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free">
+              <div>
+                <div class="dish-name">Bowl of Chicken-N-Dumplings</div>
+                <div class="dish-desc">Rich, homemade Southern chicken and dumplings.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$8.99</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free">
+              <div>
+                <div class="dish-name">Soup-N-Salad</div>
+                <div class="dish-desc">Pair a bowl of soup with a fresh house salad.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$12.89</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free gf">
+              <div>
+                <div class="dish-name">Brisket Salad / Salmon Salad</div>
+                <div class="dish-desc">Fresh greens topped with smoked brisket ($19.99) or grilled salmon ($18.99).</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$18.99 – $19.99</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free">
+              <div>
+                <div class="dish-name">Grilled, Crunchy, or Chicken Salad Salad</div>
+                <div class="dish-desc">Choice of grilled chicken, crunchy chicken, or house chicken salad over greens. House Salad $6.99.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$6.99 – $13.99</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="menu-category" data-menu-cat="sides">
+          <div class="menu-cat-head">
+            <h2>Southern Sides, Drinks & Homemade Desserts</h2>
+            <span class="sub-note" style="margin:0;">Regular Sides $3.39 · Premium Sides $3.69 · Shareable Bulk Sides starting at $6.99.</span>
+          </div>
+          <div class="dish-list">
+            <div class="dish-row" data-dish-row data-diet="gf df">
+              <div>
+                <div class="dish-name">Collards, Green Beans, Broccoli, Corn on the Cob</div>
+                <div class="dish-desc">Classic Southern vegetables cooked in-house daily.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$3.39 – $3.69</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free">
+              <div>
+                <div class="dish-name">Mac & Cheese, Baked Beans, Potato Salad, Coleslaw</div>
+                <div class="dish-desc">Smokehouse staples available in individual or shareable bulk portions.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$3.39 – $3.69</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free df">
+              <div>
+                <div class="dish-name">Fried Okra, French Fries, Onion Rings, Sweet Potato Wedges</div>
+                <div class="dish-desc">Fried crisp to order.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$3.39 – $3.69</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free">
+              <div>
+                <div class="dish-name">Hushpuppies & Side Salad</div>
+                <div class="dish-desc">Golden hushpuppies or a crisp garden side salad.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$3.39 – $3.69</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free gf df">
+              <div>
+                <div class="dish-name">Somethin' to Drink</div>
+                <div class="dish-desc">Sweet or Unsweet Iced Tea, Coke, Diet Coke, Sprite, Root Beer, Orange Fanta, or Premium Coffee.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$2.99</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free">
+              <div>
+                <div class="dish-name">Homemade Desserts</div>
+                <div class="dish-desc">Cheesecake ($5.99), Banana Pudding ($4.99), and Sweet Potato Pie ($3.99).</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$3.99 – $5.99</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="menu-category" data-menu-cat="family">
+          <div class="menu-cat-head">
+            <h2>Family Packs, Smoker Pints & House Sauces</h2>
+            <span class="sub-note" style="margin:0;">Built for easy weeknight dinners and backyard tables.</span>
+          </div>
+          <div class="dish-list">
+            <div class="dish-row" data-dish-row data-diet="pork-free">
+              <div>
+                <div class="dish-name">Family Pack (Serves 4)</div>
+                <div class="dish-desc">Choose 1 pint of BBQ, 8 chicken tenders, or 2 half smoked chickens, plus 2 large sides and hushpuppies.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">Starts at $28.99</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free gf df">
+              <div>
+                <div class="dish-name">Brisket Smoker Pint</div>
+                <div class="dish-desc">A full pint of oak-smoked beef brisket ready to serve at home.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">$25.99</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="gf df">
+              <div>
+                <div class="dish-name">N.C. BBQ & St. Louis BBQ Smoker Pints</div>
+                <div class="dish-desc">Chopped North Carolina pork or pulled St. Louis pork by the pint.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">See Toast</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free gf df">
+              <div>
+                <div class="dish-name">Chicken Salad & 'Pico' Salsa Pints</div>
+                <div class="dish-desc">Fresh house-made pints ready for pickup.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">See Toast</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+            <div class="dish-row" data-dish-row data-diet="pork-free gf df">
+              <div>
+                <div class="dish-name">BBQ Sauce Pints</div>
+                <div class="dish-desc">Take home our house sauces: N.C. Style Vinegar, St. Louis Style Sweet Tomato, or BNF's Soppin' Sauce.</div>
+              </div>
+              <div class="dish-meta">
+                <span class="price">See Toast</span>
+                <a class="dish-order-link" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order on Toast &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="sub-note" style="border-top:1px solid var(--rule); padding-top:20px;">
+          Menu prices reflect current in-store boards; exact live pricing and daily smoker availability sync directly in Toast. Dietary indicators are a guide—please inform our kitchen of any severe food allergies. Consuming raw or undercooked meats, poultry, seafood, shellfish, or eggs may increase your risk of foodborne illness.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="../assets/img/bnf-logo.png" alt="Bubba-N-Frank's Smokehouse BBQ">
+          <p>Real food that's real good. Slow-smoked barbecue, Southern sides, and family hospitality across Tidewater Virginia since December 2008.</p>
+          <p style="margin-top:12px;">All three smokehouses open Tuesday–Sunday, 11:00 AM – 8:30 PM. Closed Mondays.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Smokehouse</h4>
+          <ul>
+            <li><a href="../menu/">Public Menu</a></li>
+            <li><a href="../order/">Order Pickup</a></li>
+            <li><a href="../catering/">Catering &amp; Events</a></li>
+            <li><a href="../rewards/">Toast Rewards</a></li>
+            <li><a href="../gift-cards/">Gift Cards &amp; Sauces</a></li>
+            <li><a href="../story/">Our Story</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Locations</h4>
+          <ul>
+            <li><a href="../locations/carrollton-va/">Carrollton · (757) 238-2148</a></li>
+            <li><a href="../locations/hampton-va/">Hampton · (757) 788-7060</a></li>
+            <li><a href="../locations/portsmouth-va/">Portsmouth · (757) 337-0359</a></li>
+            <li><a href="../locations/">All Locations &amp; Hours</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Catering &amp; Direct Pickup</h4>
+          <ul>
+            <li><a href="tel:+17572391076">Catering Line: (757) 239-1076</a></li>
+            <li><a href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener">Toast Pickup: Carrollton</a></li>
+            <li><a href="https://order.toasttab.com/online/bubba-n-frank-smokehouse-bbq-hampton-299-floyd-thompson-drive" target="_blank" rel="noopener">Toast Pickup: Hampton</a></li>
+            <li><a href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-portsmouth-5405-portsmouth-boulevard" target="_blank" rel="noopener">Toast Pickup: Portsmouth</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; Bubba-N-Frank's Smokehouse BBQ. Carrollton, Hampton &amp; Portsmouth, Virginia.</span>
+        <span>Website Rebuild Mockup · Online pickup powered by Toast</span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-bottom-bar" aria-label="Quick actions">
+    <a href="../menu/">Menu</a>
+    <a href="../order/" class="bar-primary">Order Pickup</a>
+    <a href="../locations/">Locations</a>
+  </nav>
+
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>
