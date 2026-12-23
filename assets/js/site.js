@@ -14,6 +14,15 @@
       tel: "tel:+17572382148",
       hours: "Tue–Sun 11:00 AM – 8:30 PM · Closed Mondays",
       toast: "https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton",
+      storeId: "carrollton",
+      toastStorefrontUrl: "https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton",
+      posRouting: {
+        provider: "toast",
+        restaurantGuid: null,
+        revenueCenterGuid: null,
+        diningOptionGuid: null,
+        kitchenRouteCode: "BNF-CARROLLTON"
+      },
       maps: "https://www.google.com/maps/search/?api=1&query=15149+Carrollton+Blvd+Suite+51+Carrollton+VA+23314"
     },
     hampton: {
@@ -23,6 +32,15 @@
       tel: "tel:+17577887060",
       hours: "Tue–Sun 11:00 AM – 8:30 PM · Closed Mondays",
       toast: "https://order.toasttab.com/online/bubba-n-frank-smokehouse-bbq-hampton-299-floyd-thompson-drive",
+      storeId: "hampton",
+      toastStorefrontUrl: "https://order.toasttab.com/online/bubba-n-frank-smokehouse-bbq-hampton-299-floyd-thompson-drive",
+      posRouting: {
+        provider: "toast",
+        restaurantGuid: null,
+        revenueCenterGuid: null,
+        diningOptionGuid: null,
+        kitchenRouteCode: "BNF-HAMPTON"
+      },
       maps: "https://www.google.com/maps/search/?api=1&query=299+Floyd+Thompson+Blvd+Hampton+VA+23666"
     },
     portsmouth: {
@@ -32,6 +50,15 @@
       tel: "tel:+17573370359",
       hours: "Tue–Sun 11:00 AM – 8:30 PM · Closed Mondays",
       toast: "https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-portsmouth-5405-portsmouth-boulevard",
+      storeId: "portsmouth",
+      toastStorefrontUrl: "https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-portsmouth-5405-portsmouth-boulevard",
+      posRouting: {
+        provider: "toast",
+        restaurantGuid: null,
+        revenueCenterGuid: null,
+        diningOptionGuid: null,
+        kitchenRouteCode: "BNF-PORTSMOUTH"
+      },
       maps: "https://www.google.com/maps/search/?api=1&query=5405+Portsmouth+Blvd+Portsmouth+VA+23701"
     }
   };
@@ -128,7 +155,38 @@
     document.querySelectorAll("[data-maps-link]").forEach(el => {
       el.setAttribute("href", s.maps);
     });
+    applyOrderNowCtas();
+    const cbStore = document.querySelector("[data-cb-store]");
+    if (cbStore && cbStore.value !== key) {
+      cbStore.value = key;
+      const addr = document.querySelector("[data-cb-store-address]");
+      if (addr) addr.textContent = STORES[key].address;
+    }
     renderCartUI();
+  }
+
+  // "Order Now" / pickup CTAs: route straight to the selected store's Toast storefront in Toast mode,
+  // and back to the on-site /order/ page in On-Site Ordering mode.
+  function applyOrderNowCtas() {
+    const toastUrl = STORES[activeStore].toastStorefrontUrl || STORES[activeStore].toast;
+    document.querySelectorAll("[data-order-now-cta]").forEach(el => {
+      if (!el.hasAttribute("data-onsite-href")) el.setAttribute("data-onsite-href", el.getAttribute("href") || "");
+      if (orderMode === "toast") {
+        el.setAttribute("href", toastUrl);
+        el.setAttribute("target", "_blank");
+        el.setAttribute("rel", "noopener noreferrer");
+        el.setAttribute("data-cta-target", "toast");
+      } else {
+        el.setAttribute("href", el.getAttribute("data-onsite-href"));
+        el.removeAttribute("target");
+        el.removeAttribute("rel");
+        el.setAttribute("data-cta-target", "onsite");
+      }
+    });
+    // Catering "inquiry" anchors jump to whichever catering form the active phase shows.
+    document.querySelectorAll('a[href="#inquiry"], a[href="#catering-builder"]').forEach(el => {
+      el.setAttribute("href", orderMode === "toast" ? "#inquiry" : "#catering-builder");
+    });
   }
 
   function applyOrderMode(mode) {
@@ -152,6 +210,7 @@
       closeCartDrawer();
       closeItemModal();
     }
+    applyOrderNowCtas();
   }
 
   // Toast notification helper
@@ -207,13 +266,12 @@
       mount.innerHTML =
         '<div class="mode-toggle-wrap" data-tooltip-wrap>' +
           '<div class="segmented-control" role="group" aria-label="Ordering experience mode" aria-describedby="' + tipId + '">' +
-            '<button type="button" class="seg-btn" data-order-mode="onsite" aria-pressed="true">On-Site Ordering <span class="seg-tag">Preview</span></button>' +
-            '<button type="button" class="seg-btn" data-order-mode="toast" aria-pressed="false">Order on Toast</button>' +
+            '<button type="button" class="seg-btn" data-order-mode="onsite" aria-pressed="true"><span class="seg-phase">Phase 2</span><span class="seg-sep" aria-hidden="true">·</span>On-Site Ordering</button>' +
+            '<button type="button" class="seg-btn" data-order-mode="toast" aria-pressed="false"><span class="seg-phase">Phase 1</span><span class="seg-sep" aria-hidden="true">·</span>Order on Toast</button>' +
           '</div>' +
           '<button type="button" class="mode-info-btn" aria-label="Why two ordering modes?" aria-describedby="' + tipId + '" aria-expanded="false" data-tooltip-trigger>i</button>' +
           '<div class="mode-tooltip" id="' + tipId + '" role="tooltip">' +
-            '<strong>Two Ordering Paths:</strong> "Order on Toast" links are the immediate interim step over Bubba-N-Frank’s current review-only website while Toast approves native on-site ordering. Flip to <strong>On-Site Ordering</strong> to preview the full native cart &amp; checkout experience.' +
-          '</div>' +
+            '<strong>Phase 1 · Order on Toast:</strong> Launches right away with direct Order on Toast links on every menu item and Order Now button, plus the standard catering inquiry form.<br><strong>Phase 2 · On-Site Ordering:</strong> Native on-site pickup ordering with a bag, routed to each store, plus the interactive Online Catering Order Builder, once Toast API and pricing are connected.</div>' +
         '</div>';
 
       const wrap = mount.querySelector("[data-tooltip-wrap]");
@@ -583,7 +641,19 @@
         photo: item.photo,
         unitPrice: unit,
         qty: modalState.qty,
-        mods: summaryParts.join(" · ")
+        mods: summaryParts.join(" · "),
+        selections: {
+          size: (opts.sizes && opts.sizes[modalState.sizeIdx]) ? opts.sizes[modalState.sizeIdx].label : null,
+          sizePriceDelta: (opts.sizes && opts.sizes[modalState.sizeIdx]) ? (Number(opts.sizes[modalState.sizeIdx].delta) || 0) : 0,
+          meats: modalState.meats.slice(),
+          sides: modalState.sides.slice(),
+          sauce: modalState.sauce || null,
+          addons: modalState.addons.map(id => {
+            const a = mods.addons.find(x => x.id === id);
+            return { id: id, name: a ? a.label : id, price: a ? Number(a.price) || 0 : 0 };
+          }),
+          specialInstructions: modalState.notes.trim()
+        }
       });
       saveCart();
       drawerView = "cart";
@@ -833,6 +903,95 @@
     }
   }
 
+  // === PER-STORE POS ROUTING (On-Site Ordering) ===
+  // Builds a structured order payload addressed to the selected pickup store's POS routing config.
+  // restaurantGuid / revenueCenterGuid / diningOptionGuid stay null until Toast Partner API access is approved.
+  const round2 = (n) => Math.round(n * 100) / 100;
+
+  function buildStoreOrderPayload(cartState, checkoutForm) {
+    const state = cartState || {};
+    const storeKey = state.store && STORES[state.store] ? state.store : activeStore;
+    const store = STORES[storeKey];
+    const lines = Array.isArray(state.items) ? state.items : cart;
+    const meta = state.meta || cartMeta;
+
+    let form = { guestName: "", guestPhone: "", guestEmail: "", payMethod: "card" };
+    if (checkoutForm && typeof checkoutForm.get === "function") {
+      form = {
+        guestName: String(checkoutForm.get("guestName") || "").trim(),
+        guestPhone: String(checkoutForm.get("guestPhone") || "").trim(),
+        guestEmail: String(checkoutForm.get("guestEmail") || "").trim(),
+        payMethod: String(checkoutForm.get("payMethod") || "card")
+      };
+    } else if (checkoutForm && typeof checkoutForm === "object") {
+      form = { ...form, ...checkoutForm };
+    }
+
+    const subtotal = lines.reduce((sum, it) => sum + it.unitPrice * it.qty, 0);
+    const tax = subtotal * VA_TAX_RATE;
+    const tip = meta.tipMode === "custom" ? Math.max(0, Number(meta.customTip) || 0) : subtotal * (parseInt(meta.tipMode, 10) / 100 || 0);
+
+    return {
+      orderSource: "bubbanfranks.com",
+      orderMode: "onsite",
+      placedAt: new Date().toISOString(),
+      targetStore: {
+        storeId: store.storeId || storeKey,
+        name: "Bubba-N-Frank's Smokehouse BBQ — " + store.name,
+        address: store.address,
+        phone: store.phone,
+        toastStorefrontUrl: store.toastStorefrontUrl || store.toast
+      },
+      posRouting: { ...(store.posRouting || {}) },
+      guest: { name: form.guestName, phone: form.guestPhone, email: form.guestEmail },
+      fulfillment: {
+        type: "pickup",
+        pickupWhen: meta.pickupWhen,
+        utensils: !!meta.utensils
+      },
+      payment: { method: form.payMethod },
+      items: lines.map(it => ({
+        itemId: it.id,
+        name: it.name,
+        quantity: it.qty,
+        unitPrice: round2(it.unitPrice),
+        lineTotal: round2(it.unitPrice * it.qty),
+        modifiers: it.selections ? {
+          size: it.selections.size,
+          meats: it.selections.meats || [],
+          sides: it.selections.sides || [],
+          sauce: it.selections.sauce,
+          addons: it.selections.addons || []
+        } : { summary: it.mods || "" },
+        specialInstructions: it.selections ? (it.selections.specialInstructions || "") : ""
+      })),
+      totals: {
+        itemCount: lines.reduce((n, it) => n + it.qty, 0),
+        subtotal: round2(subtotal),
+        tax: round2(tax),
+        tip: round2(tip),
+        total: round2(subtotal + tax + tip),
+        currency: "USD"
+      }
+    };
+  }
+
+  // Adapter: in preview, validates routing and returns a confirmation without contacting any POS.
+  // To go live, replace the preview branch with the authenticated Toast Orders API call for
+  // payload.posRouting.restaurantGuid.
+  function submitOrderToStorePOS(payload) {
+    const routed = !!(payload && payload.targetStore && payload.posRouting && payload.targetStore.storeId);
+    const liveReady = !!(payload && payload.posRouting && payload.posRouting.restaurantGuid);
+    return {
+      ok: routed,
+      status: routed ? "confirmed" : "unrouted",
+      mode: liveReady ? "live" : "preview",
+      storeId: payload && payload.targetStore ? payload.targetStore.storeId : null,
+      kitchenRouteCode: payload && payload.posRouting ? payload.posRouting.kitchenRouteCode : null,
+      payload: payload
+    };
+  }
+
   function bindOrderContainer(root) {
     if (!root) return;
     root.querySelector("[data-cart-store-select]")?.addEventListener("change", (e) => applyStore(e.target.value));
@@ -895,8 +1054,14 @@
       const fd = new FormData(e.target);
       const totals = computeTotals();
       const s = STORES[activeStore];
+      const orderPayload = buildStoreOrderPayload({ store: activeStore, items: cart, meta: cartMeta }, fd);
+      const posResult = submitOrderToStorePOS(orderPayload);
+      window.BNFOrderRouter.lastPayload = orderPayload;
+      window.BNFOrderRouter.lastResult = posResult;
       lastReceipt = {
         orderNumber: "BNF-" + String(Math.floor(1000 + Math.random() * 9000)),
+        storeId: activeStore,
+        kitchenRouteCode: posResult.kitchenRouteCode,
         guestName: String(fd.get("guestName") || "Guest").trim() || "Guest",
         storeName: s.name + ", VA",
         storeAddress: s.address,
@@ -925,6 +1090,7 @@
     hydrateModeToggles();
     hydrateMenuCatalog();
     hydrateFeaturedMenus();
+    renderCateringBuilder();
 
     // Store selector tabs
     document.querySelectorAll("[data-store-tab]").forEach(btn => {
@@ -1025,6 +1191,273 @@
         filterMenu();
       });
     });
+  }
+
+  window.BNFOrderRouter = {
+    stores: STORES,
+    getActiveStore: () => activeStore,
+    getOrderMode: () => orderMode,
+    getCartState: () => ({ store: activeStore, items: JSON.parse(JSON.stringify(cart)), meta: { ...cartMeta } }),
+    buildStoreOrderPayload: buildStoreOrderPayload,
+    buildCateringOrderPayload: buildCateringOrderPayload,
+    submitOrderToStorePOS: submitOrderToStorePOS,
+    lastPayload: null,
+    lastResult: null
+  };
+
+  // === ONLINE CATERING ORDER BUILDER (/catering/, shown in On-Site Ordering mode) ===
+  const cateringState = {
+    qty: {},
+    cat: "all",
+    submitted: null
+  };
+
+  function cateringItems() { return Array.isArray(window.BNF_CATERING_MENU) ? window.BNF_CATERING_MENU : []; }
+  function cateringSelected() {
+    return cateringItems().filter(i => (cateringState.qty[i.id] || 0) > 0).map(i => ({ item: i, qty: cateringState.qty[i.id] }));
+  }
+  function cateringPricing(selected) {
+    // Live pricing turns on automatically once every selected item has a price.
+    if (!selected.length || selected.some(s => typeof s.item.price !== "number")) return null;
+    const subtotal = selected.reduce((sum, s) => sum + s.item.price * s.qty, 0);
+    const tax = subtotal * VA_TAX_RATE;
+    return { subtotal: subtotal, tax: tax, total: subtotal + tax, deposit: (subtotal + tax) * 0.25 };
+  }
+
+  function cateringSummaryHtml() {
+    const selected = cateringSelected();
+    const count = selected.reduce((n, s) => n + s.qty, 0);
+    const pricing = cateringPricing(selected);
+    const list = selected.length
+      ? '<ul class="cb-summary-list">' + selected.map(s =>
+          '<li><span class="cb-summary-qty">' + s.qty + '&times;</span><span>' + esc(s.item.name) + '</span>' +
+          '<button type="button" class="cb-summary-remove" data-cb-remove="' + esc(s.item.id) + '" aria-label="Remove ' + esc(s.item.name) + '">&times;</button></li>'
+        ).join("") + '</ul>'
+      : '<p class="sub-note" style="margin:0;">No items added yet. Use the + button beside any catering item to add it here.</p>';
+    const priceBlock = pricing
+      ? '<div class="totals-list" style="margin-top:14px;">' +
+          '<div class="totals-row"><span>Subtotal</span><span>' + money(pricing.subtotal) + '</span></div>' +
+          '<div class="totals-row"><span>Estimated Tax</span><span>' + money(pricing.tax) + '</span></div>' +
+          '<div class="totals-row grand"><span>Estimated Total</span><span>' + money(pricing.total) + '</span></div>' +
+          '<div class="totals-row"><span>Deposit due on acceptance (25%)</span><span>' + money(pricing.deposit) + '</span></div>' +
+        '</div>'
+      : (selected.length ? '<p class="cb-pricing-note">Final pricing is confirmed from our current catering price sheet.</p>' : '');
+    return (
+      '<div class="cb-summary-head"><h3>Catering Order Summary</h3><span class="cb-count">' + count + ' item' + (count === 1 ? '' : 's') + '</span></div>' +
+      list + priceBlock
+    );
+  }
+
+  function cateringConfirmHtml(c) {
+    return (
+      '<div class="receipt-card cb-confirm" data-cb-confirmation>' +
+        '<span class="receipt-badge">Catering Order Received</span>' +
+        '<div class="receipt-num">Catering Order #' + esc(c.orderNumber) + '</div>' +
+        '<p class="sub-note" style="margin-top:0;color:var(--ink);"><strong>' + esc(c.name) + '</strong>, thank you! Our catering team will contact you to confirm your order and final pricing.</p>' +
+        '<div class="cb-confirm-details">' +
+          '<div><strong>Preparing Smokehouse:</strong> Bubba-N-Frank\'s ' + esc(c.storeName) + '</div>' +
+          '<div><strong>Address:</strong> ' + esc(c.storeAddress) + '</div>' +
+          '<div><strong>Event Date:</strong> ' + esc(c.eventDate) + '</div>' +
+          '<div><strong>' + esc(c.fulfillment) + '</strong> &middot; ' + esc(c.guests) + ' guests</div>' +
+        '</div>' +
+        '<ul class="cb-summary-list" style="margin-top:12px;">' + c.items.map(it => '<li><span class="cb-summary-qty">' + it.qty + '&times;</span><span>' + esc(it.name) + '</span></li>').join("") + '</ul>' +
+        '<p class="sub-note" style="margin-top:12px;font-size:0.82rem;">25% deposit due on acceptance; 3.25% service fee on credit card payments; final pricing confirmed from current catering price sheet.</p>' +
+        '<div style="margin-top:16px;"><button type="button" class="btn btn-teal btn-sm" data-cb-start-over>Start Another Catering Order</button></div>' +
+      '</div>'
+    );
+  }
+
+  function renderCateringBuilder() {
+    const mount = document.querySelector("[data-catering-builder]");
+    if (!mount || !cateringItems().length) return;
+    if (cateringState.submitted) {
+      mount.innerHTML = '<section class="section" id="catering-builder"><div class="container" style="max-width:760px;">' + cateringConfirmHtml(cateringState.submitted) + '</div></section>';
+      mount.querySelector("[data-cb-start-over]")?.addEventListener("click", () => {
+        cateringState.submitted = null;
+        cateringState.qty = {};
+        renderCateringBuilder();
+      });
+      return;
+    }
+    const cats = window.BNF_CATERING_CATEGORIES || [];
+    const tabs = '<div class="tab-bar cb-tabs" role="tablist" aria-label="Catering categories">' +
+      '<button type="button" class="tab-btn' + (cateringState.cat === "all" ? " active" : "") + '" data-cb-cat="all">All Catering</button>' +
+      cats.map(c => '<button type="button" class="tab-btn' + (cateringState.cat === c.id ? " active" : "") + '" data-cb-cat="' + esc(c.id) + '">' + esc(c.label) + '</button>').join("") +
+      '</div>';
+    const groups = cats.filter(c => cateringState.cat === "all" || cateringState.cat === c.id).map(c => {
+      const items = cateringItems().filter(i => i.category === c.id);
+      return (
+        '<div class="cb-group" data-cb-group="' + esc(c.id) + '">' +
+          '<h3 class="cb-group-title">' + esc(c.label) + '</h3>' +
+          '<div class="cb-items">' + items.map(i => {
+            const q = cateringState.qty[i.id] || 0;
+            const priced = typeof i.price === "number";
+            return (
+              '<div class="cb-item' + (q > 0 ? " selected" : "") + '" data-cb-item="' + esc(i.id) + '">' +
+                '<div class="cb-item-name">' + esc(i.name) + (priced ? '<span class="price cb-item-price">' + money(i.price) + '</span>' : '') + '</div>' +
+                '<div class="qty-stepper cb-stepper">' +
+                  '<button type="button" aria-label="Decrease ' + esc(i.name) + '" data-cb-qty="' + esc(i.id) + '" data-delta="-1"' + (q === 0 ? " disabled" : "") + '>&minus;</button>' +
+                  '<span data-cb-qty-value="' + esc(i.id) + '">' + q + '</span>' +
+                  '<button type="button" aria-label="Increase ' + esc(i.name) + '" data-cb-qty="' + esc(i.id) + '" data-delta="1">+</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("") + '</div>' +
+        '</div>'
+      );
+    }).join("");
+
+    const storeOptions = Object.entries(STORES).map(([k, v]) => '<option value="' + k + '"' + (k === activeStore ? " selected" : "") + '>' + esc(v.name) + ', VA</option>').join("");
+    mount.innerHTML =
+      '<section class="section cb-section" id="catering-builder">' +
+        '<div class="container">' +
+          '<div class="section-head"><div>' +
+            '<h2>Online Catering Order Builder</h2>' +
+            '<p class="sub-note">Choose your catering favorites, tell us about your event, and our catering team will confirm your order and final pricing. Questions? Call <a href="tel:+17572391076" class="text-link">(757) 239-1076</a>.</p>' +
+          '</div></div>' +
+          '<div class="cb-layout">' +
+            '<div class="cb-menu">' + tabs + groups + '</div>' +
+            '<aside class="cb-panel">' +
+              '<div class="cb-summary" data-cb-summary>' + cateringSummaryHtml() + '</div>' +
+              '<form class="cb-form" data-cb-form>' +
+                '<h3 class="cb-form-title">Event Details</h3>' +
+                '<div class="form-field"><label for="cb-date">Event Date *</label><input id="cb-date" name="eventDate" type="date" required></div>' +
+                '<div class="form-field"><label for="cb-fulfill">Pickup or Delivery *</label><select id="cb-fulfill" name="fulfillment"><option value="Pickup at Smokehouse">Pickup at Smokehouse</option><option value="Catering Delivery">Catering Delivery</option><option value="Full-Service with Staff">Full-Service with Staff</option></select></div>' +
+                '<div class="form-field"><label for="cb-store">Serving Smokehouse *</label><select id="cb-store" name="store" data-cb-store>' + storeOptions + '</select></div>' +
+                '<div class="cb-store-address" data-cb-store-address>' + esc(STORES[activeStore].address) + '</div>' +
+                '<div class="form-field"><label for="cb-guests">Guest Count *</label><input id="cb-guests" name="guests" type="number" min="1" required placeholder="e.g., 35"></div>' +
+                '<div class="form-field"><label for="cb-name">Your Name *</label><input id="cb-name" name="name" type="text" required placeholder="Full name"></div>' +
+                '<div class="form-field"><label for="cb-phone">Phone Number *</label><input id="cb-phone" name="phone" type="tel" required placeholder="(757) 555-0100"></div>' +
+                '<div class="form-field"><label for="cb-email">Email Address *</label><input id="cb-email" name="email" type="email" required placeholder="you@company.com"></div>' +
+                '<div class="form-field"><label for="cb-notes">Event Details &amp; Special Requests</label><textarea id="cb-notes" name="notes" rows="3" placeholder="Event location, serving time, sides to pair, dietary needs..."></textarea></div>' +
+                '<p class="cb-terms">25% deposit due on acceptance; 3.25% service fee on credit card payments; final pricing confirmed from current catering price sheet.</p>' +
+                '<p class="cb-form-error" data-cb-error hidden>Please add at least one catering item to your order.</p>' +
+                '<button type="submit" class="btn btn-primary" style="width:100%;">Submit Catering Order</button>' +
+              '</form>' +
+            '</aside>' +
+          '</div>' +
+        '</div>' +
+      '</section>';
+    bindCateringBuilder(mount);
+  }
+
+  function refreshCateringSummary(mount) {
+    const sum = mount.querySelector("[data-cb-summary]");
+    if (sum) sum.innerHTML = cateringSummaryHtml();
+    mount.querySelectorAll("[data-cb-item]").forEach(row => {
+      const id = row.getAttribute("data-cb-item");
+      const q = cateringState.qty[id] || 0;
+      row.classList.toggle("selected", q > 0);
+      const v = row.querySelector("[data-cb-qty-value]");
+      if (v) v.textContent = String(q);
+      const minus = row.querySelector('[data-delta="-1"]');
+      if (minus) minus.disabled = q === 0;
+    });
+    bindCateringSummaryRemovals(mount);
+  }
+
+  function bindCateringSummaryRemovals(mount) {
+    mount.querySelectorAll("[data-cb-remove]").forEach(b => {
+      b.addEventListener("click", () => {
+        delete cateringState.qty[b.getAttribute("data-cb-remove")];
+        refreshCateringSummary(mount);
+      });
+    });
+  }
+
+  function bindCateringBuilder(mount) {
+    mount.querySelectorAll("[data-cb-cat]").forEach(b => {
+      b.addEventListener("click", () => {
+        cateringState.cat = b.getAttribute("data-cb-cat");
+        renderCateringBuilder();
+      });
+    });
+    mount.querySelectorAll("[data-cb-qty]").forEach(b => {
+      b.addEventListener("click", () => {
+        const id = b.getAttribute("data-cb-qty");
+        const d = parseInt(b.getAttribute("data-delta"), 10);
+        cateringState.qty[id] = Math.max(0, (cateringState.qty[id] || 0) + d);
+        if (!cateringState.qty[id]) delete cateringState.qty[id];
+        refreshCateringSummary(mount);
+      });
+    });
+    bindCateringSummaryRemovals(mount);
+    const storeSel = mount.querySelector("[data-cb-store]");
+    storeSel?.addEventListener("change", () => {
+      applyStore(storeSel.value);
+      const addr = mount.querySelector("[data-cb-store-address]");
+      if (addr) addr.textContent = STORES[activeStore].address;
+    });
+    mount.querySelector("[data-cb-form]")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const selected = cateringSelected();
+      const err = mount.querySelector("[data-cb-error]");
+      if (!selected.length) {
+        if (err) err.hidden = false;
+        return;
+      }
+      const fd = new FormData(e.target);
+      const storeKey = STORES[fd.get("store")] ? String(fd.get("store")) : activeStore;
+      applyStore(storeKey);
+      const store = STORES[storeKey];
+      const payload = buildCateringOrderPayload(selected, fd, storeKey);
+      const result = submitOrderToStorePOS(payload);
+      window.BNFOrderRouter.lastCateringPayload = payload;
+      window.BNFOrderRouter.lastCateringResult = result;
+      const d = String(fd.get("eventDate") || "");
+      let dateLabel = d;
+      try { if (d) dateLabel = new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" }); } catch {}
+      cateringState.submitted = {
+        orderNumber: "CAT-" + String(Math.floor(1000 + Math.random() * 9000)),
+        name: String(fd.get("name") || "").trim() || "Friend",
+        storeName: store.name,
+        storeAddress: store.address,
+        eventDate: dateLabel,
+        fulfillment: String(fd.get("fulfillment") || "Pickup at Smokehouse"),
+        guests: String(fd.get("guests") || ""),
+        items: selected.map(s => ({ name: s.item.name, qty: s.qty }))
+      };
+      renderCateringBuilder();
+      document.getElementById("catering-builder")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  function buildCateringOrderPayload(selected, fd, storeKey) {
+    const store = STORES[storeKey] || STORES[activeStore];
+    const pricing = cateringPricing(selected);
+    return {
+      orderSource: "bubbanfranks.com",
+      orderType: "catering",
+      placedAt: new Date().toISOString(),
+      targetStore: {
+        storeId: store.storeId,
+        name: "Bubba-N-Frank's Smokehouse BBQ — " + store.name,
+        address: store.address,
+        phone: store.phone,
+        toastStorefrontUrl: store.toastStorefrontUrl || store.toast
+      },
+      posRouting: { ...(store.posRouting || {}) },
+      guest: {
+        name: String(fd.get("name") || "").trim(),
+        phone: String(fd.get("phone") || "").trim(),
+        email: String(fd.get("email") || "").trim()
+      },
+      event: {
+        eventDate: String(fd.get("eventDate") || ""),
+        fulfillment: String(fd.get("fulfillment") || ""),
+        guests: Number(fd.get("guests")) || 0,
+        notes: String(fd.get("notes") || "").trim()
+      },
+      items: selected.map(s => ({
+        itemId: s.item.id,
+        name: s.item.name,
+        category: s.item.category,
+        quantity: s.qty,
+        unitPrice: typeof s.item.price === "number" ? s.item.price : null
+      })),
+      totals: pricing ? { subtotal: round2(pricing.subtotal), tax: round2(pricing.tax), total: round2(pricing.total), depositDue: round2(pricing.deposit), currency: "USD" } : { pricingStatus: "pending_current_price_sheet", currency: "USD" },
+      terms: { depositPercent: 25, creditCardServiceFeePercent: 3.25 }
+    };
   }
 
   initSite();
