@@ -1,5 +1,5 @@
 /* Bubba-N-Frank's Smokehouse BBQ — Structured Menu Catalog
-   Every dish uses verified real Bubba-N-Frank's food photography stored locally in assets/img/menu/. */
+   Bubba-N-Frank's Smokehouse BBQ menu catalog with food photography in assets/img/menu/. */
 
 window.BNF_MODIFIERS = {
   sides: [

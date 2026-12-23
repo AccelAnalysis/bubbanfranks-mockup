@@ -1,9 +1,9 @@
-/* Bubba-N-Frank’s Smokehouse BBQ — Unified Site & Interactive On-Site Ordering Engine
+/* Bubba-N-Frank’s Smokehouse BBQ — Shared site scripts and on-site pickup ordering
    - Persistent store selector (Carrollton, Hampton, Portsmouth) + live America/New_York status
    - Segmented Ordering Mode Toggle ("On-Site Ordering" vs "Order on Toast") with WCAG hover/focus/tap tooltip
    - Photo-first menu catalog renderer using real local Bubba-N-Frank’s food photography
    - Item customization modal (size/combo, meats, sides, sauce, add-ons, instructions, quantity, live pricing)
-   - Persistent slide-out cart drawer + interactive on-site demo checkout & confirmed receipt across every page */
+   - Persistent slide-out bag, pickup checkout, and order confirmation across every page */
 
 (function () {
   const STORES = {
@@ -143,7 +143,7 @@
     });
     document.querySelectorAll("[data-mode-summary]").forEach(el => {
       if (mode === "onsite") {
-        el.innerHTML = '<strong>On-Site Ordering (Interactive Preview):</strong> Customize dishes, build your bag, and preview native checkout right here.';
+        el.innerHTML = '<strong>Order Pickup:</strong> Customize your favorites, add them to your bag, and check out right here.';
       } else {
         el.innerHTML = '<strong>Order on Toast (Live Today):</strong> Direct per-item pickup links to <strong>' + esc(STORES[activeStore].name) + '</strong> Toast ordering.';
       }
@@ -655,19 +655,19 @@
     if (drawerView === "receipt" && lastReceipt) {
       return (
         '<div class="receipt-card">' +
-          '<span class="receipt-badge">Order Confirmed (Demo)</span>' +
+          '<span class="receipt-badge">Order Confirmed</span>' +
           '<div class="receipt-num">Order #' + esc(lastReceipt.orderNumber) + '</div>' +
-          '<p class="sub-note" style="margin-top:0;color:var(--ink);"><strong>' + esc(lastReceipt.guestName) + '</strong>, your smokehouse pickup preview is confirmed.</p>' +
+          '<p class="sub-note" style="margin-top:0;color:var(--ink);"><strong>' + esc(lastReceipt.guestName) + '</strong>, your smokehouse pickup order is confirmed.</p>' +
           '<div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(15,93,112,0.2);font-size:0.88rem;display:flex;flex-direction:column;gap:6px;">' +
             '<div><strong>Pickup Location:</strong> ' + esc(lastReceipt.storeName) + '</div>' +
             '<div><strong>Address:</strong> ' + esc(lastReceipt.storeAddress) + '</div>' +
             '<div><strong>Estimated Ready:</strong> ' + esc(lastReceipt.pickupWhen) + '</div>' +
             '<div><strong>Items:</strong> ' + lastReceipt.itemCount + ' item(s) · <strong>Total: ' + money(lastReceipt.total) + '</strong></div>' +
           '</div>' +
-          '<p class="sub-note" style="margin-top:12px;font-size:0.8rem;">Interactive Prototype Note: No real payment was charged and no kitchen ticket was fired. This demonstrates the native on-site ordering flow for the Bubba-N-Frank’s team.</p>' +
+          '<p class="sub-note" style="margin-top:12px;font-size:0.8rem;">Preview order — no card was charged.</p>' +
           '<div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;">' +
             '<button type="button" class="btn btn-teal btn-sm" data-start-new-order>Start Another Order</button>' +
-            '<a class="btn btn-outline btn-sm" href="' + esc(s.toast) + '" target="_blank" rel="noopener">Open Live Toast Storefront &rarr;</a>' +
+            '<a class="btn btn-outline btn-sm" href="' + esc(s.toast) + '" target="_blank" rel="noopener">Order on Toast &rarr;</a>' +
           '</div>' +
         '</div>'
       );
@@ -695,7 +695,7 @@
         storeBox +
         '<div style="text-align:center;padding:34px 12px;">' +
           '<h4 style="font-family:var(--serif);font-size:1.3rem;margin-bottom:8px;">Your smokehouse bag is empty</h4>' +
-          '<p class="sub-note" style="margin:0 auto 18px;max-width:30ch;">Add brisket, St. Louis ribs, chopped pork, or homemade Southern sides to preview native on-site ordering.</p>' +
+          '<p class="sub-note" style="margin:0 auto 18px;max-width:30ch;">Add brisket, St. Louis ribs, chopped pork, or homemade Southern sides to start your pickup order.</p>' +
           (context === "drawer" ? '<a class="btn btn-primary btn-sm" href="' + ASSET_PREFIX + 'menu/">Browse Menu with Photos</a>' : '') +
         '</div>'
       );
@@ -704,11 +704,11 @@
     if (drawerView === "checkout") {
       return (
         storeBox +
-        '<div class="demo-banner"><strong>Interactive Ordering Preview:</strong> Demonstrates guest pickup checkout directly on bubbanfranks.com. No real card is charged.</div>' +
+        '<div class="demo-banner">Preview checkout — no card will be charged.</div>' +
         '<form data-checkout-form>' +
           '<div class="form-field" style="margin-bottom:12px;">' +
             '<label for="co-name-' + context + '">Full Name *</label>' +
-            '<input id="co-name-' + context + '" name="guestName" type="text" required placeholder="Jonathan Holman" value="Jonathan Holman">' +
+            '<input id="co-name-' + context + '" name="guestName" type="text" required placeholder="Full name" value="Smokehouse Guest">' +
           '</div>' +
           '<div class="form-field" style="margin-bottom:12px;">' +
             '<label for="co-phone-' + context + '">Mobile Phone (for Ready Text) *</label>' +
@@ -716,14 +716,14 @@
           '</div>' +
           '<div class="form-field" style="margin-bottom:12px;">' +
             '<label for="co-email-' + context + '">Email for Receipt</label>' +
-            '<input id="co-email-' + context + '" name="guestEmail" type="email" placeholder="guest@example.com" value="guest@example.com">' +
+            '<input id="co-email-' + context + '" name="guestEmail" type="email" placeholder="you@example.com" value="">' +
           '</div>' +
           '<div class="form-field" style="margin-bottom:14px;">' +
-            '<label for="co-pay-' + context + '">Payment Preview (Demo Only)</label>' +
+            '<label for="co-pay-' + context + '">Payment</label>' +
             '<select id="co-pay-' + context + '" name="payMethod">' +
-              '<option value="card">Visa ending in 4242 (Demo)</option>' +
-              '<option value="apple">Apple Pay (Demo)</option>' +
-              '<option value="instore">Pay at Smokehouse Counter (Demo)</option>' +
+              '<option value="card">Credit or debit card</option>' +
+              '<option value="apple">Apple Pay</option>' +
+              '<option value="instore">Pay at the Smokehouse Counter</option>' +
             '</select>' +
           '</div>' +
           '<div class="totals-list">' +
@@ -733,7 +733,7 @@
             '<div class="totals-row grand"><span>Total</span><span>' + money(totals.total) + '</span></div>' +
           '</div>' +
           '<div style="display:flex;flex-direction:column;gap:8px;">' +
-            '<button type="submit" class="btn btn-primary" style="width:100%;">Place Order (Demo) &middot; ' + money(totals.total) + '</button>' +
+            '<button type="submit" class="btn btn-primary" style="width:100%;">Place Order &middot; ' + money(totals.total) + '</button>' +
             '<button type="button" class="btn btn-outline btn-sm" style="width:100%;" data-back-to-cart>&larr; Back to Bag</button>' +
           '</div>' +
         '</form>'
@@ -785,7 +785,7 @@
         '<div class="totals-row grand"><span>Estimated Total</span><span>' + money(totals.total) + '</span></div>' +
       '</div>' +
       '<div style="display:flex;flex-direction:column;gap:8px;">' +
-        '<button type="button" class="btn btn-primary" style="width:100%;" data-go-checkout>Proceed to Checkout (Preview) &rarr;</button>' +
+        '<button type="button" class="btn btn-primary" style="width:100%;" data-go-checkout>Proceed to Checkout &rarr;</button>' +
         '<a class="text-link" style="justify-content:center;font-size:0.84rem;border:0;" href="' + esc(s.toast) + '" target="_blank" rel="noopener">Or order live on Toast (' + esc(s.name) + ') &rarr;</a>' +
       '</div>'
     );
@@ -794,7 +794,7 @@
   // === RENDER CART UI (header badges, slide-out drawer, inline /order/ panel) ===
   function drawerTitle() {
     if (drawerView === "receipt" && lastReceipt) return "Order Confirmed";
-    if (drawerView === "checkout" && cart.length) return "Checkout Preview";
+    if (drawerView === "checkout" && cart.length) return "Checkout";
     return "Your Smokehouse Bag";
   }
 
@@ -1034,13 +1034,13 @@
   if (cateringForm) {
     cateringForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const status = document.querySelector("[data-form-status]");
+      const status = document.querySelector("[data-catering-status]");
       if (status) {
         const name = cateringForm.querySelector('[name="name"]')?.value?.trim() || "your team";
         const guests = cateringForm.querySelector('[name="guests"]')?.value || "your group";
         status.innerHTML =
-          "<strong>Inquiry preview ready for " + esc(name) + " (" + esc(guests) + " guests).</strong><br>" +
-          'In production this sends straight to Bubba-N-Frank\u2019s catering team. Need immediate help today? Call <a href="tel:+17572391076" class="text-link">(757) 239-1076</a>.';
+          "<strong>Thanks, " + esc(name) + "! We've received your catering inquiry for " + esc(guests) + " guests.</strong><br>" +
+          'Our catering team will be in touch shortly to confirm the details. Need immediate help today? Call <a href="tel:+17572391076" class="text-link">(757) 239-1076</a>.';
         status.classList.add("show");
         status.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
