@@ -148,6 +148,10 @@
         el.innerHTML = '<strong>Order on Toast (Live Today):</strong> Direct per-item pickup links to <strong>' + esc(STORES[activeStore].name) + '</strong> Toast ordering.';
       }
     });
+    if (mode === "toast") {
+      closeCartDrawer();
+      closeItemModal();
+    }
   }
 
   // Toast notification helper
@@ -179,6 +183,21 @@
     btn.setAttribute("aria-label", "Open order bag");
     btn.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-label">Bag</span><span class="cart-badge empty" data-cart-count>0</span>';
     actions.insertBefore(btn, actions.firstChild);
+  }
+
+  // Floating top-right preview switcher (outside the site header, on every page)
+  function ensurePreviewSwitcher() {
+    if (document.querySelector(".preview-switcher")) return;
+    const bar = document.createElement("div");
+    bar.className = "preview-switcher";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", "Website preview: ordering mode");
+    bar.innerHTML =
+      '<div class="preview-switcher-inner">' +
+        '<span class="preview-switcher-label">Preview</span>' +
+        '<div data-ordering-toggle-mount></div>' +
+      '</div>';
+    document.body.insertBefore(bar, document.body.firstChild);
   }
 
   // Build Segmented Mode Toggle + WCAG Hover/Focus/Tap Tooltip
@@ -594,6 +613,7 @@
   }
 
   function openCartDrawer(view) {
+    if (orderMode === "toast") return;
     ensureDrawerDOM();
     if (view) drawerView = view;
     renderCartUI();
@@ -899,6 +919,7 @@
 
   // === GLOBAL INITIALIZATION ===
   function initSite() {
+    ensurePreviewSwitcher();
     ensureHeaderCartButton();
     ensureDrawerDOM();
     hydrateModeToggles();

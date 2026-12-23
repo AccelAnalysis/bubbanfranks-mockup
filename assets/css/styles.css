@@ -1446,3 +1446,121 @@ body[data-order-mode="toast"] .action-onsite { display: none !important; }
   .cart-btn .cart-label { display: none; }
   .bnf-toast { bottom: 74px; }
 }
+
+/* ===== Floating top-right preview switcher (above/outside the site header) ===== */
+:root { --preview-h: 46px; }
+.preview-switcher {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--preview-h);
+  z-index: 130;
+  background: #14100d;
+  color: #f3ead9;
+  border-bottom: 1px solid rgba(217, 167, 74, 0.28);
+}
+.preview-switcher-inner {
+  height: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(14px, 4vw, 32px);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.preview-switcher-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(243, 234, 217, 0.62);
+}
+.preview-switcher .mode-toggle-wrap { gap: 8px; }
+.preview-switcher .segmented-control {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(243, 234, 217, 0.18);
+  border-radius: 999px;
+  padding: 3px;
+}
+.preview-switcher .seg-btn {
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: rgba(243, 234, 217, 0.78);
+}
+.preview-switcher .seg-btn.active {
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+.preview-switcher .seg-btn[data-order-mode="toast"].active { background: var(--brick); color: var(--white); }
+.preview-switcher .seg-tag { font-size: 0.66rem; }
+.preview-switcher .mode-info-btn {
+  width: 24px;
+  height: 24px;
+  border-color: rgba(243, 234, 217, 0.35);
+  color: rgba(243, 234, 217, 0.85);
+  background: transparent;
+}
+/* Tooltip opens downward and leftward from the top-right control */
+.preview-switcher .mode-tooltip {
+  top: calc(100% + 10px);
+  right: 0;
+  left: auto;
+  width: min(360px, calc(100vw - 28px));
+}
+.preview-switcher .mode-tooltip::before { right: 7px; left: auto; }
+
+/* Offset the fixed site chrome below the preview strip */
+.site-header { top: var(--preview-h); }
+.mobile-drawer { top: calc(var(--header-h) + var(--preview-h)); }
+.page-main { padding-top: calc(var(--header-h) + var(--preview-h)); }
+.hero { padding-top: calc(var(--header-h) + var(--preview-h) + 52px); }
+.ordering-bar { top: calc(var(--header-h) + var(--preview-h)); }
+
+/* Toast mode: zero cart chrome */
+body[data-order-mode="toast"] .cart-btn,
+body[data-order-mode="toast"] .mobile-bottom-bar [data-open-cart],
+body[data-order-mode="toast"] .bnf-drawer,
+body[data-order-mode="toast"] .bnf-drawer-backdrop,
+body[data-order-mode="toast"] [data-inline-order-panel],
+body[data-order-mode="toast"] .bnf-toast {
+  display: none !important;
+}
+body[data-order-mode="toast"] .mobile-bottom-bar:has([data-open-cart]) { grid-template-columns: repeat(2, 1fr); }
+body[data-order-mode="toast"] .order-workspace { grid-template-columns: minmax(0, 1fr); }
+
+/* ===== Editorial food-photo polish ===== */
+.menu-card-media img,
+.split-media:not(:has(img[src*="pop-about"])) img,
+.bnf-modal-hero img {
+  filter: contrast(1.06) saturate(1.09) brightness(1.01) sepia(0.05);
+}
+.menu-card-media::after,
+.split-media:not(:has(img[src*="pop-about"]))::after,
+.bnf-modal-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 58%, rgba(38, 20, 10, 0.20) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 0 0 2px rgba(42, 24, 14, 0.06);
+}
+.bnf-modal-hero { position: relative; }
+
+@media (max-width: 768px) {
+  :root { --preview-h: 44px; }
+  .preview-switcher-inner { padding: 0 10px; gap: 8px; }
+  .preview-switcher-label { display: none; }
+  .preview-switcher .mode-toggle-wrap { width: auto; justify-content: flex-end; gap: 6px; }
+  .preview-switcher .segmented-control { flex: 0 1 auto; }
+  .preview-switcher .seg-btn { flex: 0 1 auto; padding: 5px 10px; font-size: 0.76rem; }
+  .preview-switcher .mode-tooltip { left: auto; right: 0; width: min(330px, calc(100vw - 20px)); }
+  .preview-switcher .mode-tooltip::before { right: 6px; }
+}
+
+.bnf-modal-close { z-index: 2; }
+
+.order-panel { top: calc(var(--header-h) + var(--preview-h) + 84px); }
