@@ -1462,6 +1462,69 @@
 
   initSite();
 
+  // Employment, Contact, and December Holiday Feast request forms
+  function bindSimpleForm(formSel, statusSel, buildMessage, validate) {
+    const form = document.querySelector(formSel);
+    if (!form) return;
+    const status = document.querySelector(statusSel);
+    const val = (name) => { const els = [...form.querySelectorAll('[name="' + name + '"]')]; const el = els.length > 1 && els[0].type === "radio" ? els.find(x => x.checked) : els[0]; return (el?.value || "").trim(); };
+    const checked = (name) => [...form.querySelectorAll('[name="' + name + '"]:checked')].map(i => i.value);
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!status) return;
+      const data = { val, checked };
+      const problem = validate ? validate(data) : "";
+      if (problem || !form.checkValidity()) {
+        if (!problem) { form.reportValidity(); return; }
+        status.innerHTML = "<strong>" + esc(problem) + "</strong>";
+        status.classList.add("show", "is-error");
+        status.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        return;
+      }
+      status.classList.remove("is-error");
+      status.innerHTML = buildMessage(data);
+      status.classList.add("show");
+      form.reset();
+      status.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  }
+
+  function formatDateLabel(iso) {
+    if (!iso) return "";
+    const d = new Date(iso + "T12:00:00");
+    return isNaN(d) ? iso : d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+  }
+
+  bindSimpleForm("[data-employment-form]", "[data-employment-status]", ({ val, checked }) => {
+    const name = val("name") || "friend";
+    const positions = checked("positions");
+    const loc = val("location");
+    const where = loc === "Any Location" ? "any of our smokehouses" : "our " + loc + " smokehouse";
+    const start = formatDateLabel(val("startDate"));
+    return "<strong>Thanks, " + esc(name) + "! We've received your application.</strong><br>" +
+      "You applied for " + esc(positions.length ? positions.join(", ") : "a position") + " at " + esc(where) +
+      " (" + esc(val("availability")) + ")" + (start ? ", available to start " + esc(start) : "") + ". " +
+      "A manager will reach out by phone or email to set up a time to talk. Welcome to the Bubba-N-Frank's family!";
+  }, ({ checked }) => checked("positions").length ? "" : "Please choose at least one position of interest.");
+
+  bindSimpleForm("[data-contact-form]", "[data-contact-status]", ({ val }) => {
+    const name = val("name") || "friend";
+    const loc = val("location");
+    const who = loc === "General / Catering" ? "Our team" : "Our " + loc + " team";
+    return "<strong>Thanks, " + esc(name) + "! Your message has been sent.</strong><br>" +
+      esc(who) + " will reply about your " + esc(val("topic").toLowerCase()) + " soon. For catering or holiday feasts, you can also call <a href=\"tel:+17572391076\" class=\"text-link\">(757) 239-1076</a>.";
+  });
+
+  bindSimpleForm("[data-feast-form]", "[data-feast-status]", ({ val, checked }) => {
+    const name = val("name") || "friend";
+    const picks = checked("selections");
+    const guests = val("guests");
+    return "<strong>Thanks, " + esc(name) + "! We've received your December Holiday Feast reservation request.</strong><br>" +
+      "Pickup at our " + esc(val("location")) + " smokehouse on " + esc(val("pickupDay")) + (guests ? " for about " + esc(guests) + " guests" : "") + ". " +
+      (picks.length ? "Selections: " + esc(picks.join(", ")) + ". " : "") +
+      "Our catering team will call you to confirm your feast and pickup time. Questions? Call <a href=\"tel:+17572391076\" class=\"text-link\">(757) 239-1076</a>.";
+  });
+
   // Catering inquiry form preview (/catering/)
   const cateringForm = document.querySelector("[data-catering-form]");
   if (cateringForm) {
