@@ -1229,20 +1229,121 @@
     if (window.L) return Promise.resolve(window.L);
     if (leafletPromise) return leafletPromise;
     leafletPromise = new Promise((resolve, reject) => {
-      if (!document.querySelector('link[data-leaflet-css]')) {
-        const link = document.createElement("link");
-        link.rel = "stylesheet";
-        link.href = ASSET_PREFIX + "assets/vendor/leaflet/leaflet.css";
-        link.setAttribute("data-leaflet-css", "");
-        document.head.appendChild(link);
+      // Resolve only once BOTH leaflet.css and leaflet.js are ready, so the map is never
+      // measured or drawn before Leaflet's layout rules apply.
+      let cssReady;
+      const existing = document.querySelector('link[data-leaflet-css]');
+      if (existing) {
+        cssReady = existing.sheet ? Promise.resolve() : new Promise((res) => {
+          existing.addEventListener("load", res, { once: true });
+          existing.addEventListener("error", res, { once: true });
+          setTimeout(res, 3000);
+        });
+      } else {
+        cssReady = new Promise((res) => {
+          const link = document.createElement("link");
+          link.rel = "stylesheet";
+          link.href = ASSET_PREFIX + "assets/vendor/leaflet/leaflet.css";
+          link.setAttribute("data-leaflet-css", "");
+          link.onload = res;
+          link.onerror = res;
+          document.head.appendChild(link);
+          setTimeout(res, 3000);
+        });
       }
-      const sc = document.createElement("script");
-      sc.src = ASSET_PREFIX + "assets/vendor/leaflet/leaflet.js";
-      sc.onload = () => resolve(window.L);
-      sc.onerror = () => { leafletPromise = null; reject(new Error("map library failed to load")); };
-      document.head.appendChild(sc);
-    });
+      const jsReady = new Promise((res, rej) => {
+        const sc = document.createElement("script");
+        sc.src = ASSET_PREFIX + "assets/vendor/leaflet/leaflet.js";
+        sc.onload = () => res();
+        sc.onerror = () => rej(new Error("map library failed to load"));
+        document.head.appendChild(sc);
+      });
+      Promise.all([cssReady, jsReady]).then(() => resolve(window.L), reject);
+    }).catch((err) => { leafletPromise = null; throw err; });
     return leafletPromise;
+  }
+
+  // === BASEMAP PROVIDERS ===
+  // Production slot: set window.BNF_MAP_CONFIG = { maptilerApiKey: "<key>" } (or
+  // data-maptiler-key on the site.js <script> tag) to serve MapTiler tiles.
+  // With no key, the free OpenStreetMap tile server is used. CARTO's public raster
+  // tiles now answer HTTP 200 with an "API KEY REQUIRED" watermark image, so they are
+  // not used. Any provider whose tiles error or never paint falls back to the next.
+  const OSM_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
+  function maptilerKey() {
+    const cfg = window.BNF_MAP_CONFIG || {};
+    if (cfg.maptilerApiKey) return String(cfg.maptilerApiKey).trim();
+    const tag = document.querySelector('script[src*="assets/js/site.js"][data-maptiler-key]');
+    return tag ? (tag.getAttribute("data-maptiler-key") || "").trim() : "";
+  }
+  function basemapProviders() {
+    const list = [];
+    const key = maptilerKey();
+    if (key) {
+      const cfg = window.BNF_MAP_CONFIG || {};
+      const style = cfg.maptilerStyle || "streets-v2";
+      list.push({
+        name: "maptiler",
+        url: "https://api.maptiler.com/maps/" + encodeURIComponent(style) + "/256/{z}/{x}/{y}.png?key=" + encodeURIComponent(key),
+        options: { maxZoom: 20, attribution: OSM_ATTRIBUTION + ' &copy; <a href="https://www.maptiler.com/copyright/" target="_blank" rel="noopener">MapTiler</a>' }
+      });
+    }
+    list.push({
+      name: "osm",
+      url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      options: { maxZoom: 19, attribution: OSM_ATTRIBUTION }
+    });
+    return list;
+  }
+  let gateTiles = null;
+  let gateTileWatch = null;
+  function paintedTileCount() {
+    if (!gateEl) return 0;
+    return Array.from(gateEl.querySelectorAll("img.leaflet-tile")).filter((i) => i.complete && i.naturalWidth > 0 && i.classList.contains("leaflet-tile-loaded")).length;
+  }
+  let gateBasemapToken = 0;
+  function useBasemap(L, index) {
+    const providers = basemapProviders();
+    if (!gateMap || index >= providers.length) return;
+    const prov = providers[index];
+    // MapTiler answers a bad or missing key with HTTP 403 whose body is still a PNG
+    // ("Invalid key"), which browsers paint without firing tileerror. Check the status
+    // of one tile up front and fall back to OpenStreetMap unless it is a clean 200.
+    if (prov.name === "maptiler" && typeof fetch === "function") {
+      const token = ++gateBasemapToken;
+      const probe = prov.url.replace("{z}", "10").replace("{x}", "290").replace("{y}", "395");
+      fetch(probe, { mode: "cors", cache: "no-store" }).then((r) => {
+        if (token !== gateBasemapToken) return;
+        if (r.ok) mountBasemap(L, index);
+        else useBasemap(L, index + 1);
+      }).catch(() => { if (token === gateBasemapToken) useBasemap(L, index + 1); });
+      return;
+    }
+    gateBasemapToken++;
+    mountBasemap(L, index);
+  }
+  function mountBasemap(L, index) {
+    const providers = basemapProviders();
+    if (!gateMap || index >= providers.length) return;
+    const prov = providers[index];
+    if (gateTiles) { gateMap.removeLayer(gateTiles); gateTiles = null; }
+    clearTimeout(gateTileWatch);
+    let errors = 0;
+    let advanced = false;
+    const layer = L.tileLayer(prov.url, Object.assign({ crossOrigin: true }, prov.options));
+    const advance = (why) => {
+      if (advanced || gateTiles !== layer) return;
+      advanced = true;
+      clearTimeout(gateTileWatch);
+      if (index + 1 < providers.length) useBasemap(L, index + 1);
+      else if (gateEl) gateEl.querySelector("[data-sg-map]")?.setAttribute("data-sg-basemap-failed", why);
+    };
+    layer.on("tileerror", () => { errors += 1; if (errors >= 2) advance("tileerror"); });
+    layer.on("load", () => { if (paintedTileCount() > 0) clearTimeout(gateTileWatch); });
+    gateTiles = layer;
+    layer.addTo(gateMap);
+    if (gateEl) gateEl.querySelector("[data-sg-map]")?.setAttribute("data-sg-basemap", prov.name);
+    gateTileWatch = setTimeout(() => { if (paintedTileCount() === 0) advance("timeout"); }, 6000);
   }
 
   function ensureGateDOM() {
@@ -1366,11 +1467,8 @@
       attributionControl: true,
       zoomSnap: 0.25
     });
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-      maxZoom: 19,
-      subdomains: "abcd",
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
-    }).addTo(gateMap);
+    el.id = "bnf-store-map";
+    useBasemap(L, 0);
     STORE_KEYS.forEach((k) => {
       const s = STORES[k];
       const icon = L.divIcon({
@@ -1400,7 +1498,7 @@
 
   function fitGateMap() {
     if (!gateMap || !window.L) return;
-    gateMap.invalidateSize({ pan: false });
+    gateMap.invalidateSize(true);
     const bounds = window.L.latLngBounds(STORE_KEYS.map((k) => [STORES[k].lat, STORES[k].lng]));
     const mobile = window.innerWidth < 760;
     gateMap.fitBounds(bounds, { paddingTopLeft: [40, mobile ? 58 : 56], paddingBottomRight: [40, 64], animate: false });
@@ -1425,8 +1523,8 @@
     loadLeaflet().then((L) => {
       if (!gateOpen) return;
       initGateMap(L);
-      fitGateMap();
-      setTimeout(() => { if (gateOpen) fitGateMap(); }, 260);
+      watchGateMapSize();
+      scheduleGateMapFit();
     }).catch(() => {
       gateEl.querySelector("[data-sg-map]")?.classList.add("sg-map-unavailable");
     });
@@ -1444,7 +1542,30 @@
     }
   }
 
-  window.addEventListener("resize", () => { if (gateOpen) fitGateMap(); });
+  // Re-measure after the modal's open transition, late layout (mobile browser bars,
+  // fonts, rotation) and any container resize, so Leaflet never keeps a stale size.
+  let gateFitTimers = [];
+  function scheduleGateMapFit() {
+    gateFitTimers.forEach(clearTimeout);
+    gateFitTimers = [];
+    const run = () => { if (gateOpen) fitGateMap(); };
+    requestAnimationFrame(() => { run(); requestAnimationFrame(run); });
+    [150, 400, 800].forEach((ms) => gateFitTimers.push(setTimeout(run, ms)));
+  }
+  let gateSizeObserver = null;
+  function watchGateMapSize() {
+    if (gateSizeObserver || !gateEl || typeof ResizeObserver === "undefined") return;
+    const frame = gateEl.querySelector(".sg-map-frame");
+    if (!frame) return;
+    gateSizeObserver = new ResizeObserver(() => { if (gateOpen) fitGateMap(); });
+    gateSizeObserver.observe(frame);
+  }
+  document.addEventListener("transitionend", (e) => {
+    if (!gateOpen || !gateEl) return;
+    if (e.target instanceof Element && (e.target.classList.contains("sg-dialog") || e.target.classList.contains("sg-backdrop"))) fitGateMap();
+  });
+  window.addEventListener("resize", () => { if (gateOpen) scheduleGateMapFit(); });
+  window.addEventListener("orientationchange", () => { if (gateOpen) scheduleGateMapFit(); });
 
   window.BNFOrderRouter = {
     stores: STORES,
