@@ -55,16 +55,16 @@
     <section class="page-hero">
       <div class="container">
         <h1>Order pickup straight from the smokehouse</h1>
-        <p class="lead">Choose your store, customize your platters and sides, and check out right here for easy pickup.</p>
+        <p class="lead">Customize your platters and sides, and check out right here for easy pickup.</p>
       </div>
     </section>
 
-    <section class="store-bar" aria-label="Choose your nearest smokehouse">
+    <section class="store-bar" aria-label="Your smokehouse">
       <div class="container store-bar-inner">
-        <div class="store-switcher" role="group" aria-label="Location selector">
-          <button type="button" class="store-tab active" data-store-tab="carrollton" aria-pressed="true">Carrollton</button>
-          <button type="button" class="store-tab" data-store-tab="hampton" aria-pressed="false">Hampton</button>
-          <button type="button" class="store-tab" data-store-tab="portsmouth" aria-pressed="false">Portsmouth</button>
+        <div class="store-current" data-store-indicator>
+          <span class="store-current-pin" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+          <span class="store-current-text"><span class="store-current-kicker">Your Smokehouse</span><strong class="store-current-name" data-store-name>Carrollton</strong></span>
+          <button type="button" class="store-change-btn" data-change-store aria-haspopup="dialog">Change Store</button>
         </div>
         <div class="store-meta">
           <span data-store-status><span class="status-dot"></span>Open Tue–Sun 11:00 AM – 8:30 PM</span>
@@ -101,48 +101,18 @@
       </div>
     </section>
 
-    <section class="section section-parchment section-bordered">
+    <section class="section section-parchment section-bordered" data-order-toast-section>
       <div class="container">
-        <div class="section-head">
+        <div class="store-toast-panel">
           <div>
             <h2>Order Straight from Your Smokehouse</h2>
-            <p class="sub-note">Prefer to order directly from your local smokehouse's online pickup page? Jump straight to your store below.</p>
+            <p class="store-toast-name"><strong data-store-name>Carrollton</strong></p>
+            <p class="sub-note" data-store-address>15149 Carrollton Blvd., Suite 51, Carrollton, VA 23314</p>
+            <p class="sub-note" style="margin-top:6px;"><a class="text-link" href="tel:+17572382148" data-store-phone>(757) 238-2148</a></p>
           </div>
-        </div>
-
-        <div class="editorial-grid">
-          <div class="editorial-col">
-            <div>
-              <h3>Carrollton</h3>
-              <p class="sub-note">15149 Carrollton Blvd., Suite 51<br>Carrollton, VA 23314</p>
-              <p class="sub-note" style="margin-top:10px;"><a href="tel:+17572382148" class="text-link">(757) 238-2148</a></p>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:10px; align-items:flex-start;">
-              <a class="btn btn-teal btn-sm" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener">Order Carrollton on Toast &rarr;</a>
-              <a class="text-link" style="font-size:0.86rem;" href="../locations/carrollton-va/">Store Details &amp; Directions</a>
-            </div>
-          </div>
-          <div class="editorial-col">
-            <div>
-              <h3>Hampton</h3>
-              <p class="sub-note">299 Floyd Thompson Blvd.<br>Hampton, VA 23666</p>
-              <p class="sub-note" style="margin-top:10px;"><a href="tel:+17577887060" class="text-link">(757) 788-7060</a></p>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:10px; align-items:flex-start;">
-              <a class="btn btn-teal btn-sm" href="https://order.toasttab.com/online/bubba-n-frank-smokehouse-bbq-hampton-299-floyd-thompson-drive" target="_blank" rel="noopener">Order Hampton on Toast &rarr;</a>
-              <a class="text-link" style="font-size:0.86rem;" href="../locations/hampton-va/">Store Details &amp; Directions</a>
-            </div>
-          </div>
-          <div class="editorial-col">
-            <div>
-              <h3>Portsmouth</h3>
-              <p class="sub-note">5405 Portsmouth Blvd.<br>Portsmouth, VA 23701</p>
-              <p class="sub-note" style="margin-top:10px;"><a href="tel:+17573370359" class="text-link">(757) 337-0359</a></p>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:10px; align-items:flex-start;">
-              <a class="btn btn-teal btn-sm" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-portsmouth-5405-portsmouth-boulevard" target="_blank" rel="noopener">Order Portsmouth on Toast &rarr;</a>
-              <a class="text-link" style="font-size:0.86rem;" href="../locations/portsmouth-va/">Store Details &amp; Directions</a>
-            </div>
+          <div class="store-toast-actions">
+            <a class="btn btn-teal" href="https://order.toasttab.com/online/bubba-n-franks-smokehouse-bbq-carrollton-15149-carrollton" target="_blank" rel="noopener" data-toast-link>Order <span data-store-name>Carrollton</span> on Toast &rarr;</a>
+            <button type="button" class="store-change-btn" data-change-store aria-haspopup="dialog">Change Store</button>
           </div>
         </div>
       </div>

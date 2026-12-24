@@ -23,7 +23,9 @@
         diningOptionGuid: null,
         kitchenRouteCode: "BNF-CARROLLTON"
       },
-      maps: "https://www.google.com/maps/search/?api=1&query=15149+Carrollton+Blvd+Suite+51+Carrollton+VA+23314"
+      maps: "https://www.google.com/maps/search/?api=1&query=15149+Carrollton+Blvd+Suite+51+Carrollton+VA+23314",
+      lat: 36.9334804,
+      lng: -76.5259505
     },
     hampton: {
       name: "Hampton",
@@ -41,7 +43,9 @@
         diningOptionGuid: null,
         kitchenRouteCode: "BNF-HAMPTON"
       },
-      maps: "https://www.google.com/maps/search/?api=1&query=299+Floyd+Thompson+Blvd+Hampton+VA+23666"
+      maps: "https://www.google.com/maps/search/?api=1&query=299+Floyd+Thompson+Blvd+Hampton+VA+23666",
+      lat: 37.0857291,
+      lng: -76.3962115
     },
     portsmouth: {
       name: "Portsmouth",
@@ -59,7 +63,9 @@
         diningOptionGuid: null,
         kitchenRouteCode: "BNF-PORTSMOUTH"
       },
-      maps: "https://www.google.com/maps/search/?api=1&query=5405+Portsmouth+Blvd+Portsmouth+VA+23701"
+      maps: "https://www.google.com/maps/search/?api=1&query=5405+Portsmouth+Blvd+Portsmouth+VA+23701",
+      lat: 36.8187938,
+      lng: -76.3774785
     }
   };
 
@@ -99,6 +105,8 @@
 
   // Persisted State
   let activeStore = "carrollton";
+  let storeChosen = false; // true once a store has been saved in localStorage
+  const STORE_KEYS = ["carrollton", "hampton", "portsmouth"];
   let orderMode = "onsite"; // "onsite" | "toast"
   let cart = [];
   let cartMeta = {
@@ -112,7 +120,7 @@
 
   try {
     const s = localStorage.getItem("bnf_store");
-    if (s && STORES[s]) activeStore = s;
+    if (s && STORES[s]) { activeStore = s; storeChosen = true; }
     const m = localStorage.getItem("bnf_order_mode");
     if (m === "onsite" || m === "toast") orderMode = m;
     const c = JSON.parse(localStorage.getItem("bnf_cart") || "[]");
@@ -128,18 +136,18 @@
     } catch {}
   }
 
-  function applyStore(key) {
+  function applyStore(key, opts) {
     if (!STORES[key]) return;
+    const persist = !opts || opts.persist !== false;
+    const prev = activeStore;
     activeStore = key;
-    try { localStorage.setItem("bnf_store", key); } catch {}
+    if (persist) {
+      storeChosen = true;
+      try { localStorage.setItem("bnf_store", key); } catch {}
+    }
     const s = STORES[key];
     const st = getStoreStatus();
 
-    document.querySelectorAll("[data-store-tab]").forEach(btn => {
-      const isAct = btn.getAttribute("data-store-tab") === key;
-      btn.classList.toggle("active", isAct);
-      btn.setAttribute("aria-pressed", isAct ? "true" : "false");
-    });
     document.querySelectorAll("[data-store-address]").forEach(el => { el.textContent = s.address; });
     document.querySelectorAll("[data-store-phone]").forEach(el => {
       el.textContent = s.phone;
@@ -157,13 +165,24 @@
     });
     applyOrderNowCtas();
     const cbStore = document.querySelector("[data-cb-store]");
-    if (cbStore && cbStore.value !== key) {
-      cbStore.value = key;
-      const addr = document.querySelector("[data-cb-store-address]");
-      if (addr) addr.textContent = STORES[key].address;
-    }
+    if (cbStore) cbStore.value = key;
+    const cbAddr = document.querySelector("[data-cb-store-address]");
+    if (cbAddr) cbAddr.textContent = s.address;
+    syncGateSelection();
     renderCartUI();
+    if (persist && prev !== key) {
+      document.dispatchEvent(new CustomEvent("bnf:storechange", { detail: { store: key } }));
+    }
   }
+
+  // Keep every open tab in sync with the single saved store.
+  window.addEventListener("storage", (e) => {
+    if (e.key === "bnf_store" && e.newValue && STORES[e.newValue]) {
+      storeChosen = true;
+      applyStore(e.newValue, { persist: false });
+      if (gateOpen && !gateRequired) closeStoreGate();
+    }
+  });
 
   // "Order Now" / pickup CTAs: route straight to the selected store's Toast storefront in Toast mode,
   // and back to the on-site /order/ page in On-Site Ordering mode.
@@ -747,9 +766,7 @@
       '<div class="cart-store-box">' +
         '<div class="cart-store-row">' +
           '<span style="font-size:0.82rem;font-weight:700;color:var(--teal-deep);">Pickup Store</span>' +
-          '<select aria-label="Pickup store" data-cart-store-select>' +
-            Object.entries(STORES).map(([k, v]) => '<option value="' + k + '"' + (k === activeStore ? ' selected' : '') + '>' + esc(v.name) + ', VA</option>').join("") +
-          '</select>' +
+          '<span class="cart-store-current"><strong data-store-name>' + esc(s.name) + '</strong><button type="button" class="store-change-btn store-change-btn-sm" data-change-store aria-haspopup="dialog">Change Store</button></span>' +
         '</div>' +
         '<div class="cart-store-row" style="margin-bottom:4px;">' +
           '<span style="font-size:0.82rem;font-weight:700;color:var(--teal-deep);">Pickup Time</span>' +
@@ -994,7 +1011,6 @@
 
   function bindOrderContainer(root) {
     if (!root) return;
-    root.querySelector("[data-cart-store-select]")?.addEventListener("change", (e) => applyStore(e.target.value));
     root.querySelector("[data-cart-time-select]")?.addEventListener("change", (e) => {
       cartMeta.pickupWhen = e.target.value;
       saveCart();
@@ -1092,9 +1108,12 @@
     hydrateFeaturedMenus();
     renderCateringBuilder();
 
-    // Store selector tabs
-    document.querySelectorAll("[data-store-tab]").forEach(btn => {
-      btn.addEventListener("click", () => applyStore(btn.getAttribute("data-store-tab")));
+    // Single store gate: "Change Store" reopens the OpenStreetMap store selector.
+    document.addEventListener("click", (e) => {
+      const t = e.target instanceof Element ? e.target.closest("[data-change-store]") : null;
+      if (!t) return;
+      e.preventDefault();
+      openStoreGate(false);
     });
 
     // Header cart button(s)
@@ -1148,7 +1167,8 @@
     }
 
     drawerView = "cart";
-    applyStore(activeStore);
+    applyStore(activeStore, { persist: false });
+    if (!storeChosen) openStoreGate(true);
     applyOrderMode(orderMode);
     renderCartUI();
   }
@@ -1193,9 +1213,244 @@
     });
   }
 
+  // === SINGLE STORE-SELECTION GATE (Leaflet + OpenStreetMap / CARTO Voyager) ===
+  // One upfront gate on first visit; reopened by any "Change Store" button. The chosen store is the
+  // single source of truth (localStorage "bnf_store") for Phase 1 Toast links and Phase 2 pickup routing.
+  let gateOpen = false;
+  let gateRequired = false;
+  let gateEl = null;
+  let gateMap = null;
+  let gateMarkers = {};
+  let gateReturnFocus = null;
+  let leafletPromise = null;
+  const PIN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+
+  function loadLeaflet() {
+    if (window.L) return Promise.resolve(window.L);
+    if (leafletPromise) return leafletPromise;
+    leafletPromise = new Promise((resolve, reject) => {
+      if (!document.querySelector('link[data-leaflet-css]')) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = ASSET_PREFIX + "assets/vendor/leaflet/leaflet.css";
+        link.setAttribute("data-leaflet-css", "");
+        document.head.appendChild(link);
+      }
+      const sc = document.createElement("script");
+      sc.src = ASSET_PREFIX + "assets/vendor/leaflet/leaflet.js";
+      sc.onload = () => resolve(window.L);
+      sc.onerror = () => { leafletPromise = null; reject(new Error("map library failed to load")); };
+      document.head.appendChild(sc);
+    });
+    return leafletPromise;
+  }
+
+  function ensureGateDOM() {
+    if (gateEl) return gateEl;
+    const cards = STORE_KEYS.map((k) => {
+      const s = STORES[k];
+      return (
+        '<button type="button" class="sg-card" data-sg-card="' + k + '" aria-pressed="false">' +
+          '<span class="sg-card-pin" aria-hidden="true">' + PIN_SVG + '</span>' +
+          '<span class="sg-card-body">' +
+            '<span class="sg-card-name">' + esc(s.name) + '</span>' +
+            '<span class="sg-card-addr">' + esc(s.address) + '</span>' +
+            '<span class="sg-card-meta"><span>' + esc(s.phone) + '</span><span class="sg-card-hours">' + esc(s.hours) + '</span></span>' +
+          '</span>' +
+          '<span class="sg-card-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>' +
+        '</button>'
+      );
+    }).join("");
+    const wrap = document.createElement("div");
+    wrap.className = "sg-backdrop";
+    wrap.id = "bnf-store-gate";
+    wrap.hidden = true;
+    wrap.innerHTML =
+      '<div class="sg-dialog" role="dialog" aria-modal="true" aria-labelledby="bnf-sg-title" tabindex="-1">' +
+        '<div class="sg-head">' +
+          '<div class="sg-head-text">' +
+            '<img class="sg-logo" src="' + ASSET_PREFIX + 'assets/img/bnf-logo.png" alt="">' +
+            '<h2 id="bnf-sg-title">Choose Your Smokehouse</h2>' +
+          '</div>' +
+          '<button type="button" class="sg-close" data-sg-close aria-label="Close store selector">' +
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
+          '</button>' +
+        '</div>' +
+        '<div class="sg-body">' +
+          '<div class="sg-map-frame"><div class="sg-map" data-sg-map role="region" aria-label="Map of Bubba-N-Frank\'s smokehouses in Hampton Roads"></div></div>' +
+          '<div class="sg-cards" role="group" aria-label="Smokehouse locations">' + cards + '</div>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(wrap);
+    gateEl = wrap;
+
+    wrap.addEventListener("click", (e) => {
+      const t = e.target instanceof Element ? e.target : null;
+      if (!t) return;
+      const card = t.closest("[data-sg-card]");
+      if (card) { chooseStore(card.getAttribute("data-sg-card")); return; }
+      if (t.closest("[data-sg-close]")) { closeStoreGate(); return; }
+      if (t === wrap && !gateRequired) closeStoreGate();
+    });
+    wrap.addEventListener("mouseover", (e) => {
+      const card = e.target instanceof Element ? e.target.closest("[data-sg-card]") : null;
+      if (card) highlightStore(card.getAttribute("data-sg-card"), true);
+    });
+    wrap.addEventListener("mouseout", (e) => {
+      const card = e.target instanceof Element ? e.target.closest("[data-sg-card]") : null;
+      if (card && !card.contains(e.relatedTarget)) highlightStore(card.getAttribute("data-sg-card"), false);
+    });
+    wrap.addEventListener("focusin", (e) => {
+      const card = e.target instanceof Element ? e.target.closest("[data-sg-card]") : null;
+      if (card) highlightStore(card.getAttribute("data-sg-card"), true);
+    });
+    wrap.addEventListener("focusout", (e) => {
+      const card = e.target instanceof Element ? e.target.closest("[data-sg-card]") : null;
+      if (card) highlightStore(card.getAttribute("data-sg-card"), false);
+    });
+    wrap.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        if (!gateRequired) closeStoreGate();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const focusables = Array.from(wrap.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'))
+        .filter((el) => el.offsetParent !== null || el === document.activeElement);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === wrap.querySelector(".sg-dialog"))) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); first.focus();
+      }
+    });
+    return wrap;
+  }
+
+  function chooseStore(key) {
+    if (!STORES[key]) return;
+    applyStore(key);
+    gateRequired = false;
+    closeStoreGate();
+    showToast("Your smokehouse: " + STORES[key].name);
+  }
+
+  function highlightStore(key, on) {
+    if (!gateEl) return;
+    const card = gateEl.querySelector('[data-sg-card="' + key + '"]');
+    if (card) card.classList.toggle("is-hot", on);
+    const m = gateMarkers[key];
+    if (m && m._icon) m._icon.classList.toggle("is-hot", on);
+  }
+
+  function syncGateSelection() {
+    if (!gateEl) return;
+    gateEl.querySelectorAll("[data-sg-card]").forEach((c) => {
+      const on = storeChosen && c.getAttribute("data-sg-card") === activeStore;
+      c.classList.toggle("is-selected", on);
+      c.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    Object.entries(gateMarkers).forEach(([k, m]) => {
+      if (m._icon) m._icon.classList.toggle("is-selected", storeChosen && k === activeStore);
+    });
+  }
+
+  function initGateMap(L) {
+    if (gateMap || !gateEl) return;
+    const el = gateEl.querySelector("[data-sg-map]");
+    gateMap = L.map(el, {
+      zoomControl: true,
+      scrollWheelZoom: false,
+      attributionControl: true,
+      zoomSnap: 0.25
+    });
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+      maxZoom: 19,
+      subdomains: "abcd",
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
+    }).addTo(gateMap);
+    STORE_KEYS.forEach((k) => {
+      const s = STORES[k];
+      const icon = L.divIcon({
+        className: "sg-pin-wrap",
+        html: '<span class="sg-pin"><span class="sg-pin-dot"></span></span><span class="sg-pin-label sg-pin-label-' + k + '">' + esc(s.name) + '</span>',
+        iconSize: [34, 44],
+        iconAnchor: [17, 42]
+      });
+      const m = L.marker([s.lat, s.lng], { icon: icon, title: "Bubba-N-Frank's " + s.name, alt: "Bubba-N-Frank's " + s.name, keyboard: true, riseOnHover: true }).addTo(gateMap);
+      m.on("click", () => chooseStore(k));
+      m.on("keydown", (e) => {
+        const oe = e.originalEvent;
+        if (oe && (oe.key === "Enter" || oe.key === " ")) { oe.preventDefault(); chooseStore(k); }
+      });
+      m.on("mouseover", () => highlightStore(k, true));
+      m.on("mouseout", () => highlightStore(k, false));
+      m.on("add", () => {
+        if (!m._icon) return;
+        m._icon.setAttribute("aria-label", "Choose Bubba-N-Frank's " + s.name);
+        m._icon.addEventListener("focus", () => highlightStore(k, true));
+        m._icon.addEventListener("blur", () => highlightStore(k, false));
+      });
+      gateMarkers[k] = m;
+    });
+    syncGateSelection();
+  }
+
+  function fitGateMap() {
+    if (!gateMap || !window.L) return;
+    gateMap.invalidateSize({ pan: false });
+    const bounds = window.L.latLngBounds(STORE_KEYS.map((k) => [STORES[k].lat, STORES[k].lng]));
+    const mobile = window.innerWidth < 760;
+    gateMap.fitBounds(bounds, { paddingTopLeft: [40, mobile ? 58 : 56], paddingBottomRight: [40, 64], animate: false });
+  }
+
+  function openStoreGate(required) {
+    ensureGateDOM();
+    gateRequired = !!required || !storeChosen;
+    gateReturnFocus = document.activeElement;
+    gateOpen = true;
+    gateEl.hidden = false;
+    gateEl.classList.toggle("is-required", gateRequired);
+    document.documentElement.classList.add("sg-locked");
+    syncGateSelection();
+    const closeBtn = gateEl.querySelector("[data-sg-close]");
+    if (closeBtn) closeBtn.hidden = gateRequired;
+    requestAnimationFrame(() => {
+      gateEl.classList.add("open");
+      const sel = gateEl.querySelector("[data-sg-card].is-selected") || gateEl.querySelector("[data-sg-card]");
+      if (sel) sel.focus({ preventScroll: true });
+    });
+    loadLeaflet().then((L) => {
+      if (!gateOpen) return;
+      initGateMap(L);
+      fitGateMap();
+      setTimeout(() => { if (gateOpen) fitGateMap(); }, 260);
+    }).catch(() => {
+      gateEl.querySelector("[data-sg-map]")?.classList.add("sg-map-unavailable");
+    });
+  }
+
+  function closeStoreGate() {
+    if (!gateEl || !gateOpen) return;
+    if (gateRequired && !storeChosen) return;
+    gateOpen = false;
+    gateEl.classList.remove("open");
+    document.documentElement.classList.remove("sg-locked");
+    setTimeout(() => { if (!gateOpen && gateEl) gateEl.hidden = true; }, 200);
+    if (gateReturnFocus && typeof gateReturnFocus.focus === "function" && document.contains(gateReturnFocus)) {
+      gateReturnFocus.focus({ preventScroll: true });
+    }
+  }
+
+  window.addEventListener("resize", () => { if (gateOpen) fitGateMap(); });
+
   window.BNFOrderRouter = {
     stores: STORES,
     getActiveStore: () => activeStore,
+    hasChosenStore: () => storeChosen,
+    openStoreGate: () => openStoreGate(false),
     getOrderMode: () => orderMode,
     getCartState: () => ({ store: activeStore, items: JSON.parse(JSON.stringify(cart)), meta: { ...cartMeta } }),
     buildStoreOrderPayload: buildStoreOrderPayload,
@@ -1307,7 +1562,6 @@
       );
     }).join("");
 
-    const storeOptions = Object.entries(STORES).map(([k, v]) => '<option value="' + k + '"' + (k === activeStore ? " selected" : "") + '>' + esc(v.name) + ', VA</option>').join("");
     mount.innerHTML =
       '<section class="section cb-section" id="catering-builder">' +
         '<div class="container">' +
@@ -1323,7 +1577,7 @@
                 '<h3 class="cb-form-title">Event Details</h3>' +
                 '<div class="form-field"><label for="cb-date">Event Date *</label><input id="cb-date" name="eventDate" type="date" required></div>' +
                 '<div class="form-field"><label for="cb-fulfill">Pickup or Delivery *</label><select id="cb-fulfill" name="fulfillment"><option value="Pickup at Smokehouse">Pickup at Smokehouse</option><option value="Catering Delivery">Catering Delivery</option><option value="Full-Service with Staff">Full-Service with Staff</option></select></div>' +
-                '<div class="form-field"><label for="cb-store">Serving Smokehouse *</label><select id="cb-store" name="store" data-cb-store>' + storeOptions + '</select></div>' +
+                 '<div class="form-field"><span class="cb-field-label" id="cb-store-label">Serving Smokehouse</span><div class="cb-store-current" role="group" aria-labelledby="cb-store-label"><strong data-store-name>' + esc(STORES[activeStore].name) + ', VA</strong><button type="button" class="store-change-btn store-change-btn-sm" data-change-store aria-haspopup="dialog">Change Store</button></div><input type="hidden" name="store" data-cb-store value="' + esc(activeStore) + '"></div>' +
                 '<div class="cb-store-address" data-cb-store-address>' + esc(STORES[activeStore].address) + '</div>' +
                 '<div class="form-field"><label for="cb-guests">Guest Count *</label><input id="cb-guests" name="guests" type="number" min="1" required placeholder="e.g., 35"></div>' +
                 '<div class="form-field"><label for="cb-name">Your Name *</label><input id="cb-name" name="name" type="text" required placeholder="Full name"></div>' +
@@ -1382,12 +1636,6 @@
       });
     });
     bindCateringSummaryRemovals(mount);
-    const storeSel = mount.querySelector("[data-cb-store]");
-    storeSel?.addEventListener("change", () => {
-      applyStore(storeSel.value);
-      const addr = mount.querySelector("[data-cb-store-address]");
-      if (addr) addr.textContent = STORES[activeStore].address;
-    });
     mount.querySelector("[data-cb-form]")?.addEventListener("submit", (e) => {
       e.preventDefault();
       const selected = cateringSelected();
