@@ -449,8 +449,8 @@ p { margin: 0; }
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(24, 16, 12, 0.90) 0%, rgba(24, 16, 12, 0.66) 52%, rgba(24, 16, 12, 0.24) 100%),
-              linear-gradient(180deg, rgba(24, 16, 12, 0.30) 0%, rgba(24, 16, 12, 0.14) 55%, rgba(24, 16, 12, 0.86) 100%);
+  background: linear-gradient(90deg, rgba(24, 16, 12, 0.63) 0%, rgba(24, 16, 12, 0.46) 52%, rgba(24, 16, 12, 0.17) 100%),
+              linear-gradient(180deg, rgba(24, 16, 12, 0.21) 0%, rgba(24, 16, 12, 0.10) 55%, rgba(24, 16, 12, 0.60) 100%);
 }
 .hero-inner { position: relative; z-index: 1; }
 .hero-content { max-width: 660px; }
