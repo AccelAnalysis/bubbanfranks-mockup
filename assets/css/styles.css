@@ -1952,3 +1952,18 @@ html.sg-locked, html.sg-locked body { overflow: hidden; }
   .sg-pin-label-hampton { top: auto; bottom: 46px; }
   .sg-pin-label-portsmouth { left: 38px; top: 6px; transform: none; }
 }
+
+/* Homepage hero background video */
+.hero-bg .hero-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg .hero-video { display: none; }
+}

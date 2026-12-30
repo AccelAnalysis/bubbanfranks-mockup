@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/styles.css">
+  <link rel="stylesheet" href="./assets/css/styles.css?v=d9e4b23508">
 </head>
 <body data-order-mode="onsite">
   <header class="site-header over-hero">
@@ -54,7 +54,31 @@
   <main class="home-main">
     <section class="hero">
       <div class="hero-bg">
-        <img src="./assets/img/pop-menu.jpg" alt="Bubba-N-Frank's St. Louis and North Carolina pulled pork sandwiches with coleslaw on checkered smokehouse paper" style="object-position: center 45%;">
+        <img src="./assets/img/hero-video-poster.jpg?v=20261230" alt="" aria-hidden="true" style="object-position: center center;">
+        <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="./assets/img/hero-video-poster.jpg?v=20261230" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+          <source src="./assets/video/hero-background.mp4?v=20261230" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+        </video>
+        <script>
+          (function () {
+            var video = document.currentScript.previousElementSibling;
+            var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+            video.muted = true;
+            function syncMotion() {
+              if (motion.matches) {
+                video.autoplay = false;
+                video.pause();
+              } else {
+                video.autoplay = true;
+                if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) video.load();
+                var playing = video.play();
+                if (playing && playing.catch) playing.catch(function () {});
+              }
+            }
+            if (motion.addEventListener) motion.addEventListener("change", syncMotion);
+            else motion.addListener(syncMotion);
+            syncMotion();
+          })();
+        </script>
       </div>
       <div class="container hero-inner">
         <div class="hero-content">
