@@ -16,10 +16,10 @@ window.BNF_MODIFIERS = {
     "Hushpuppies (4)"
   ],
   sauces: [
-    "Eastern NC Vinegar",
-    "St. Louis Sweet & Tangy",
-    "Bubba's Mustard Gold",
-    "Spicy Pit Red",
+    "N.C. Style Vinegar",
+    "St. Louis Sweet Tomato",
+    "BNF's Soppin' Sauce",
+    "Brisket Sauce",
     "Sauce on the Side",
     "No Sauce"
   ],
@@ -59,7 +59,7 @@ window.BNF_MENU = [
     price: 27.99,
     featured: true,
     photo: "ribs.jpg",
-    diet: ["pork-free", "gf"],
+    diet: ["gf"],
     desc: "Choose any 2 slow-smoked meats from the pit. Served with 2 homemade Southern sides and 4 golden hushpuppies.",
     options: {
       sizeLabel: "Platter Size",
@@ -171,7 +171,7 @@ window.BNF_MENU = [
     price: 19.99,
     photo: "grilled-salmon.jpg",
     diet: ["pork-free", "gf"],
-    desc: "Seasoned Atlantic salmon grilled to flaky perfection, served with 2 Southern sides and 4 hushpuppies.",
+    desc: "Seasoned Atlantic salmon grilled to order, served with 2 Southern sides and 4 hushpuppies.",
     options: { chooseSides: 2 }
   },
   {
@@ -243,7 +243,7 @@ window.BNF_MENU = [
     featured: true,
     photo: "nc-style-chopped-pork.jpg",
     diet: ["df"],
-    desc: "Our Tidewater classic—tender Eastern North Carolina vinegar-seasoned chopped pork on a toasted bun.",
+    desc: "Our Tidewater classic: tender Eastern North Carolina vinegar-seasoned chopped pork on a toasted bun.",
     options: {
       sizeLabel: "Order Style",
       sizes: [
@@ -575,7 +575,7 @@ window.BNF_MENU = [
     price: 3.69,
     photo: "mac-n-cheese.jpg",
     diet: ["pork-free"],
-    desc: "Creamy, velvety three-cheese macaroni baked Southern-style every morning.",
+    desc: "Creamy three-cheese macaroni baked Southern-style every morning.",
     options: {
       sizeLabel: "Size",
       sizes: [
@@ -623,7 +623,7 @@ window.BNF_MENU = [
     price: 3.69,
     photo: "hushpuppies.jpg",
     diet: ["pork-free"],
-    desc: "Crisp on the outside, warm and sweet cornmeal inside—fried fresh to order.",
+    desc: "Crisp on the outside with warm, sweet cornmeal inside, fried fresh to order.",
     options: {
       sizeLabel: "Count",
       sizes: [
@@ -649,7 +649,7 @@ window.BNF_MENU = [
     price: 3.69,
     photo: "fried-okra.jpg",
     diet: ["pork-free", "df"],
-    desc: "Southern breaded okra nuggets fried crisp and served piping hot.",
+    desc: "Southern breaded okra nuggets fried crisp to order.",
     options: {}
   },
   {
@@ -720,7 +720,7 @@ window.BNF_MENU = [
     price: 5.49,
     photo: "cheesecake.jpg",
     diet: ["pork-free"],
-    desc: "Rich, velvety slice of cheesecake finished with berry or caramel drizzle.",
+    desc: "Rich slice of New York cheesecake finished with berry or caramel drizzle.",
     options: {}
   },
 
@@ -732,8 +732,8 @@ window.BNF_MENU = [
     price: 28.99,
     featured: true,
     photo: "carolina-platter.jpg",
-    diet: ["pork-free"],
-    desc: "Choose 1 pint BBQ, 8 chicken tenders, or 2 half smoked chickens—complete with 2 large sides and hushpuppies.",
+    diet: [],
+    desc: "Choose 1 pint BBQ, 8 chicken tenders, or 2 half smoked chickens, complete with 2 large sides and hushpuppies.",
     options: {
       sizeLabel: "Main Protein",
       sizes: [
@@ -780,7 +780,7 @@ window.BNF_MENU = [
     price: 169.99,
     photo: "smoked-turkey-feast.jpg",
     diet: ["pork-free"],
-    desc: "Seasonal & group favorite: whole hickory-smoked turkey with dressing, mashed potatoes, gravy, green beans, and cranberry sauce.",
+    desc: "December Holiday Feast centerpiece: whole hickory-smoked turkey, with optional brisket or St. Louis rib add-ons and Southern sides like mac & cheese, collards, mashed potatoes, and yams.",
     options: {}
   }
 ];

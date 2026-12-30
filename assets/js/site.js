@@ -412,7 +412,7 @@
       sizeIdx: 0,
       meats: opts.chooseMeats ? ["Smoked Beef Brisket", "St. Louis Pork Ribs"].slice(0, opts.chooseMeats) : [],
       sides: opts.chooseSides && !opts.sidesOptional ? ["Mac & Cheese", "Collard Greens"].slice(0, opts.chooseSides) : [],
-      sauce: opts.chooseSauce ? "Eastern NC Vinegar" : "",
+      sauce: opts.chooseSauce ? "N.C. Style Vinegar" : "",
       addons: [],
       notes: "",
       qty: 1
@@ -795,11 +795,11 @@
         '<form data-checkout-form>' +
           '<div class="form-field" style="margin-bottom:12px;">' +
             '<label for="co-name-' + context + '">Full Name *</label>' +
-            '<input id="co-name-' + context + '" name="guestName" type="text" required placeholder="Full name" value="Smokehouse Guest">' +
+            '<input id="co-name-' + context + '" name="guestName" type="text" required placeholder="Full name">' +
           '</div>' +
           '<div class="form-field" style="margin-bottom:12px;">' +
             '<label for="co-phone-' + context + '">Mobile Phone (for Ready Text) *</label>' +
-            '<input id="co-phone-' + context + '" name="guestPhone" type="tel" required placeholder="(757) 555-0192" value="(757) 555-0192">' +
+            '<input id="co-phone-' + context + '" name="guestPhone" type="tel" required placeholder="(757) 555-0192">' +
           '</div>' +
           '<div class="form-field" style="margin-bottom:12px;">' +
             '<label for="co-email-' + context + '">Email for Receipt</label>' +
@@ -1168,7 +1168,6 @@
 
     drawerView = "cart";
     applyStore(activeStore, { persist: false });
-    if (!storeChosen) openStoreGate(true);
     applyOrderMode(orderMode);
     renderCartUI();
   }
@@ -1506,7 +1505,7 @@
 
   function openStoreGate(required) {
     ensureGateDOM();
-    gateRequired = !!required || !storeChosen;
+    gateRequired = !!required;
     gateReturnFocus = document.activeElement;
     gateOpen = true;
     gateEl.hidden = false;
